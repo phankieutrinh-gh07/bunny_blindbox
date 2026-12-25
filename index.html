@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Bunny Blind Bag</title>
-<meta name="claude:search" content="Bunny Blind Bag là game nuôi thú ảo 2D bằng tiếng Việt, phong cách 2D dễ thương. Người chơi chăm cô bé Bunny, thay kiểu tóc và phối quần áo: đi chợ mua nguyên liệu và tự nấu ăn, tắm, ru ngủ, chăm sóc khi bị ốm, chơi mini-game Hứng kẹo, Bắn gà không gian, Xếp khối kẹo kiếm xu rồi xé hộp mù gacha lấy quần áo, giày dép, phụ kiện. Có cấp độ, nhiệm vụ hằng ngày và nhạc nền. Virtual pet, dress-up, blind bag game.">
+<meta name="claude:search" content="Bunny Blind Bag là game nuôi thú ảo 2D bằng tiếng Việt, phong cách 2D dễ thương. Người chơi chăm cô bé Bunny, thay kiểu tóc và phối quần áo: đi chợ mua nguyên liệu và tự nấu ăn, tắm, ru ngủ, chăm sóc khi bị ốm, trang trí phòng ngủ, chơi mini-game Hứng kẹo, Bắn gà không gian, Xếp khối kẹo kiếm xu rồi xé hộp mù gacha lấy quần áo, giày dép, phụ kiện. Có cấp độ, nhiệm vụ hằng ngày và nhạc nền. Virtual pet, dress-up, blind bag game.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffc9c8">
 <meta name="apple-mobile-web-app-title" content="Bunny Bag">
@@ -60,15 +60,20 @@
   <footer id="dock">
     <div class="strip">
       <nav id="tabs" aria-label="Các phòng"></nav>
-      <button type="button" id="doneBtn" data-art="i_check" aria-label="Xong, ra khỏi phòng thay đồ" hidden></button>
+      <button type="button" id="doneBtn" data-art="i_check" aria-label="Xong" hidden></button>
     </div>
     <div class="panel">
       <p id="roomHint"></p>
       <div id="tray" role="group" aria-label="Đồ dùng trong phòng"></div>
       <div id="closet" hidden>
-        <div id="cats" role="group" aria-label="Ngăn tủ đồ"></div>
+        <div id="cats" class="cats" role="group" aria-label="Ngăn tủ đồ"></div>
         <div id="swatches" role="group" aria-label="Màu tóc"></div>
-        <div id="grid" role="group" aria-label="Món đồ trong ngăn"></div>
+        <div id="grid" class="grid" role="group" aria-label="Món đồ trong ngăn"></div>
+      </div>
+      <div id="decor" hidden>
+        <div id="dcats" class="cats" role="group" aria-label="Chỗ muốn đổi"></div>
+        <div id="dgrid" class="grid" role="group" aria-label="Các bộ nội thất"></div>
+        <div id="dbar"></div>
       </div>
     </div>
   </footer>
@@ -127,6 +132,7 @@
 <script src="js/unbox.js"></script>
 <script src="js/gacha.js"></script>
 <script src="js/closet.js"></script>
+<script src="js/decor.js"></script>
 <script src="js/kitchen.js"></script>
 <script src="js/care.js"></script>
 <script src="js/guide.js"></script>

@@ -44,6 +44,28 @@ BO.FIT = {
   plush: [175,249.7,92,71.3],
 };
 BO.ART = {
+  bedBack_cloud: [420,300],
+  bedFront_cloud: [420,170],
+  window_cloud: [240,240],
+  rug_cloud: [420,84],
+  lamp_cloud: [130,260],
+  picture_cloud: [120,150],
+  shelf_cloud: [260,130],
+  bedBack_forest: [420,300],
+  bedFront_forest: [420,170],
+  window_forest: [240,240],
+  rug_forest: [420,84],
+  lamp_forest: [130,260],
+  picture_forest: [120,150],
+  shelf_forest: [260,130],
+  bedBack_moon: [420,300],
+  bedFront_moon: [420,170],
+  window_moon: [240,240],
+  rug_moon: [420,84],
+  lamp_moon: [130,260],
+  picture_moon: [120,150],
+  shelf_moon: [260,130],
+  decor: [100,100],
   window: [240,240],
   rug: [420,84],
   picture: [120,150],
@@ -161,4 +183,4 @@ BO.ART = {
   i_check: [40,40],
   i_lock: [40,40],
 };
-BO.IMAGES = ["wear/blouse", "wear/tee", "wear/stripe", "wear/sweater", "wear/cardi", "wear/vest", "wear/shorts", "wear/jeans", "wear/pleat", "wear/overalls", "wear/romper", "wear/berry", "wear/pajamas", "wear/sailor", "wear/dress", "wear/hanfu", "wear/asters", "wear/gown", "wear/socks", "wear/socks_i", "wear/heartie", "wear/janes", "wear/janes_i", "wear/lacey", "wear/slippers", "wear/slippers_i", "wear/boots", "wear/glass", "wear/glass_i", "wear/bow", "wear/puffs", "wear/ribbons", "wear/band", "wear/beret", "wear/daisies", "wear/turban", "wear/loppink", "wear/hood", "wear/lopblue", "wear/tiara", "wear/shades", "wear/freckles", "wear/freckles_i", "wear/purse", "wear/balloon", "wear/balloon_i", "wear/plush", "wear/heartie_i", "wear/lacey_i", "wear/puffs_i", "wear/ribbons_i", "wear/loppink_i", "wear/lopblue_i", "art/window", "art/window_on", "art/rug", "art/picture", "art/shelf", "art/bedBack", "art/bedFront", "art/lamp", "art/lamp_on", "art/tubBack", "art/tubFront", "art/sink", "art/towelrack", "art/bottles", "art/fridge", "art/counter", "art/jars", "art/pans", "art/tv", "art/tv_on", "art/arcade", "art/bookcase", "art/bunting", "art/wardrobe", "art/mirror", "art/gacha", "art/podium", "art/strawberry", "art/bao", "art/banhmi", "art/milk", "art/cake", "art/flan", "art/candy", "art/donut", "art/soap", "art/can", "art/towel", "art/ball", "art/drum", "art/wand", "art/toBed", "art/light", "art/musicbox", "art/sack", "art/flour", "art/rice", "art/noodle", "art/egg", "art/dairy", "art/honey", "art/carrot", "art/veg", "art/tomato", "art/ginger", "art/meat", "art/fish", "art/porridge", "art/onigiri", "art/ramen", "art/gtea", "art/omurice", "art/cook", "art/market", "art/pot", "art/ladle", "art/stove", "art/flame", "art/chefhat", "art/syrup", "art/coolpill", "art/tumpill", "art/thermo", "art/icebag", "art/aid", "art/wetcloth", "art/hen", "art/hen2", "art/crown", "art/splat", "art/leg", "art/ufo", "art/gift", "art/blocks", "art/burr", "art/basket", "art/heart", "art/star", "art/ribbon", "art/note", "art/bubble", "art/drop", "art/crumb", "art/i_hunger", "art/i_hygiene", "art/i_energy", "art/i_fun", "art/coin", "art/gem", "art/i_gear", "art/i_plus", "art/i_note", "art/i_track", "art/i_sound", "art/i_back", "art/i_quest", "art/r_bedroom", "art/r_bathroom", "art/r_kitchen", "art/r_playroom", "art/r_dressup", "art/i_book", "art/i_shuffle", "art/i_left", "art/i_turn", "art/i_slam", "art/i_pause", "art/i_check", "art/i_lock", "ui/logo", "box/front", "box/side", "box/top", "box/pouch"].map(s => `assets/${s}.webp`);
+BO.IMAGES = ["wear/blouse", "wear/tee", "wear/stripe", "wear/sweater", "wear/cardi", "wear/vest", "wear/shorts", "wear/jeans", "wear/pleat", "wear/overalls", "wear/romper", "wear/berry", "wear/pajamas", "wear/sailor", "wear/dress", "wear/hanfu", "wear/asters", "wear/gown", "wear/socks", "wear/socks_i", "wear/heartie", "wear/janes", "wear/janes_i", "wear/lacey", "wear/slippers", "wear/slippers_i", "wear/boots", "wear/glass", "wear/glass_i", "wear/bow", "wear/puffs", "wear/ribbons", "wear/band", "wear/beret", "wear/daisies", "wear/turban", "wear/loppink", "wear/hood", "wear/lopblue", "wear/tiara", "wear/shades", "wear/freckles", "wear/freckles_i", "wear/purse", "wear/balloon", "wear/balloon_i", "wear/plush", "wear/heartie_i", "wear/lacey_i", "wear/puffs_i", "wear/ribbons_i", "wear/loppink_i", "wear/lopblue_i", "art/window", "art/window_on", "art/rug", "art/picture", "art/shelf", "art/bedBack", "art/bedFront", "art/lamp", "art/lamp_on", "art/tubBack", "art/tubFront", "art/sink", "art/towelrack", "art/bottles", "art/fridge", "art/counter", "art/jars", "art/pans", "art/tv", "art/tv_on", "art/arcade", "art/bookcase", "art/bunting", "art/wardrobe", "art/mirror", "art/gacha", "art/podium", "art/strawberry", "art/bao", "art/banhmi", "art/milk", "art/cake", "art/flan", "art/candy", "art/donut", "art/soap", "art/can", "art/towel", "art/ball", "art/drum", "art/wand", "art/toBed", "art/light", "art/musicbox", "art/sack", "art/flour", "art/rice", "art/noodle", "art/egg", "art/dairy", "art/honey", "art/carrot", "art/veg", "art/tomato", "art/ginger", "art/meat", "art/fish", "art/porridge", "art/onigiri", "art/ramen", "art/gtea", "art/omurice", "art/cook", "art/market", "art/pot", "art/ladle", "art/stove", "art/flame", "art/chefhat", "art/syrup", "art/coolpill", "art/tumpill", "art/thermo", "art/icebag", "art/aid", "art/wetcloth", "art/hen", "art/hen2", "art/crown", "art/splat", "art/leg", "art/ufo", "art/gift", "art/blocks", "art/burr", "art/basket", "art/heart", "art/star", "art/ribbon", "art/note", "art/bubble", "art/drop", "art/crumb", "art/i_hunger", "art/i_hygiene", "art/i_energy", "art/i_fun", "art/coin", "art/gem", "art/i_gear", "art/i_plus", "art/i_note", "art/i_track", "art/i_sound", "art/i_back", "art/i_quest", "art/r_bedroom", "art/r_bathroom", "art/r_kitchen", "art/r_playroom", "art/r_dressup", "art/i_book", "art/i_shuffle", "art/i_left", "art/i_turn", "art/i_slam", "art/i_pause", "art/i_check", "art/i_lock", "ui/logo", "box/front", "box/side", "box/top", "box/pouch", "art/bedBack_cloud", "art/bedFront_cloud", "art/window_cloud", "art/window_cloud_on", "art/rug_cloud", "art/lamp_cloud", "art/lamp_cloud_on", "art/picture_cloud", "art/shelf_cloud", "art/bedBack_forest", "art/bedFront_forest", "art/window_forest", "art/window_forest_on", "art/rug_forest", "art/lamp_forest", "art/lamp_forest_on", "art/picture_forest", "art/shelf_forest", "art/bedBack_moon", "art/bedFront_moon", "art/window_moon", "art/window_moon_on", "art/rug_moon", "art/lamp_moon", "art/lamp_moon_on", "art/picture_moon", "art/shelf_moon", "art/decor"].map(s => `assets/${s}.webp`);

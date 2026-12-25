@@ -2,7 +2,7 @@
    Chạy tools/bake.ps1, mở http://localhost:8130/tools/bake.html rồi gọi Bake.run(0) tới Bake.run(4) trong console. */
 {
   const G = Pic, U = 3;                        // U = điểm ảnh cho mỗi đơn vị của khung nhân vật 300x340
-  const FIT = {}, SIZE = {}, SAVED = new Set(), INK = BO.INK;
+  const FIT = { ...BO.FIT }, SIZE = {}, SAVED = new Set(BO.IMAGES), INK = BO.INK;      // bắt đầu từ danh sách cũ, nên chỉ xuất vài hình mới cũng được
   const show = (name, p, w) => { const f = document.createElement('figure'), c = p.d ? G.toCanvas(p) : p; if (w) c.style.width = w + 'px'; f.append(c, name); document.getElementById('out').append(f); };
   const out = (path, p, q) => { if (path.startsWith('assets')) SAVED.add(path); return G.save(path, p, q); };
   const r1 = v => +v.toFixed(1);
@@ -90,11 +90,12 @@
      Vài món có trạng thái (cửa sổ đêm, đèn sáng, TV bật): xuất thêm một ảnh chồng lên, CSS chỉ đổi độ mờ. */
   const STATES = { window: 'night', lamp: 'glow', tv: 'tv-on' };
   async function prop(id, save) {
+    const STATE = STATES[id.split('_')[0]];      // window_moon cũng có hai trạng thái như window
     const [w, h, body] = BO.ART[id], small = w <= 60, k = small ? 3 : w === 100 && h === 100 ? 2.4 : 2;
     SIZE[id] = [w, h];
-    for (const on of STATES[id] ? [false, true] : [false]) {
+    for (const on of STATE ? [false, true] : [false]) {
       const doc = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${body}</svg>`, 'image/svg+xml');
-      if (STATES[id] && !on) doc.querySelectorAll('.' + STATES[id]).forEach(n => n.remove());
+      if (STATE && !on) doc.querySelectorAll('.' + STATE).forEach(n => n.remove());
       if (id === 'lamp' && on) doc.querySelector('.glow').setAttribute('ry', '15');
       const c = await flat(new XMLSerializer().serializeToString(doc.documentElement).replace(/^<svg[^>]*>|<\/svg>$/g, ''), `0 0 ${w} ${h}`, w * k, h * k, small ? 2.6 : 4);
       show(id + (on ? '_on' : ''), c, Math.min(c.width / 2, 200));
@@ -171,6 +172,7 @@
   }
 
   async function data() {                         // bảng vị trí, kích thước và danh sách ảnh cho game
+    for (const id of ids) SIZE[id] = BO.ART[id].slice(0, 2);
     const list = o => '{\n' + Object.entries(o).map(([k, v]) => `  ${k}: [${v}],`).join('\n') + '\n}';
     const js = `/* Do tools/bake.js sinh ra, đừng sửa tay.\n   FIT: [x, y, rộng, cao] trong khung nhân vật 300x340. ART: [rộng, cao] của đồ vật. IMAGES: mọi ảnh cần tải trước. */\nBO.FIT = ${list(FIT)};\nBO.ART = ${list(SIZE)};\nBO.IMAGES = ${JSON.stringify([...SAVED].map(s => s.slice(7, -5))).replace(/","/g, '", "')}.map(s => \`assets/\${s}.webp\`);\n`;
     const r = await fetch('/js/art-data.js', { method: 'POST', body: js }); return r.status + ' ' + SAVED.size + ' ảnh';
@@ -182,5 +184,7 @@
     async s => { for (const i of ids) await prop(i, s); },
     async s => { await logo(s); Object.assign(BO.FIT, FIT); await box(s); await icons(s); await share(s); }, data,
   ];
-  window.Bake = { FIT, SIZE, STEPS, wearOne, prop, logo, box, icons, share, shoes, pairs, data, show, G, run: async (i, save = true) => { const t = performance.now(); document.getElementById('out').innerHTML = ''; const r = await STEPS[i](save); return [i, r, Math.round(performance.now() - t) + ' ms']; } };
+  /* Chỉ xuất vài đồ vật rồi ghi lại danh sách: Bake.only(['decor', 'lamp_moon']) */
+  const only = async list => { document.getElementById('out').innerHTML = ''; for (const i of list) await prop(i, true); return data(); };
+  window.Bake = { only, FIT, SIZE, STEPS, wearOne, prop, logo, box, icons, share, shoes, pairs, data, show, G, run: async (i, save = true) => { const t = performance.now(); document.getElementById('out').innerHTML = ''; const r = await STEPS[i](save); return [i, r, Math.round(performance.now() - t) + ' ms']; } };
 }

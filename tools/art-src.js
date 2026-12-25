@@ -150,6 +150,8 @@
       ${leaf(212, 72, -34, .85)}${leaf(212, 72, 34, .85)}${K.daisy(212, 40, 1.15, '#FFD0DB')}${pot(212, 100, 'cream')}
       <rect x="6" y="98" width="248" height="15" rx="7.500" fill="${P('cream')}"/>${lace([14, 112], [130, 112], [246, 112], 13, 6, P('pink'))}`],
 
+    decor: [100, 100, `<path d="M66 30H82Q88 30 88 36V48Q88 54 82 54H56Q50 54 50 60V68" stroke-width="5"/><rect x="43" y="66" width="14" height="26" rx="6" fill="${P('lav')}"/><rect x="12" y="14" width="56" height="32" rx="10" fill="${P('rose')}"/>${K.heart(40, 30, .72, 'cream')}`],
+
     /* ===== Phòng ngủ ===== */
     bedBack: [420, 300, `
       <path d="M126 82C84 -8 146 -14 168 66ZM294 82C336 -8 274 -14 252 66Z" fill="${P('cream')}"/><path d="M134 52Q124 24 134 20M286 52Q296 24 286 20" stroke="${PINK}" stroke-width="12"/>
@@ -364,4 +366,5 @@
   };
 
   BO.ART = ART;
+  BO.pen = { P, dots, lace, line, leaf, pot, rep };      // dùng chung cho art-decor.js
 }

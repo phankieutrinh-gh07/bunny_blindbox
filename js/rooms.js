@@ -23,6 +23,7 @@
       bed: { l: [240, 462, 226], p: [195, 702, 194] },
       tray: () => [
         ...(BO.state.sick ? BO.care.tray() : []),      // đang ốm thì đồ chăm sóc lên đầu khay
+        { id: 'decor', name: 'Trang trí', tap: () => BO.decor.open() },
         { id: 'toBed', name: 'Đi ngủ', tap: () => bed() },
         { id: 'light', name: dark ? 'Bật đèn' : 'Tắt đèn', tap: () => toggleLight() },
         { id: 'musicbox', name: 'Hộp nhạc', tap: () => musicbox() },
@@ -192,13 +193,16 @@
 
   function build() {
     back.replaceChildren(); front.replaceChildren(); ball.el = null;
+    app.dataset.wall = BO.decor.wall || '';
     for (const [id, , opt = {}] of ROOMS[room].props) {
-      const n = document.createElement(opt.act ? 'button' : 'div');
-      n.className = 'prop ' + id; n.innerHTML = BO.assets.html(id);
-      if (opt.act) {
-        n.type = 'button'; n.setAttribute('aria-label', opt.label);
+      const edit = BO.decor.active && BO.decor.slotOf(id);      // đang trang trí thì chạm món nào là mở ngăn của món đó
+      const act = edit ? () => BO.decor.tab(edit) : opt.act;
+      const n = document.createElement(act ? 'button' : 'div');
+      n.className = 'prop ' + id; n.innerHTML = BO.assets.html(BO.decor.skin(id));
+      if (act) {
+        n.type = 'button'; n.setAttribute('aria-label', edit ? BO.decor.label(edit) : opt.label);
         if (opt.front) n.tabIndex = -1;
-        n.onclick = () => { BO.audio.unlock(); opt.act(); };
+        n.onclick = () => { BO.audio.unlock(); act(); };
       }
       (opt.front ? front : back).append(n);
     }
@@ -286,6 +290,7 @@
       return Math.abs(x - b.x) < b.w * .95 && y > b.y - b.w * 1.7 && y < b.y + 90;
     },
     go(id, quiet) {
+      BO.decor.close();
       if (id === room) return;
       if (dark) toggleLight(false);
       toggleTv(false); dropBall(); BO.pet.reset();
@@ -293,7 +298,7 @@
       if (closet) BO.closet.from(room);
       room = BO.state.room = id;
       app.dataset.room = id;
-      tray.hidden = closet; CLOSET.forEach(k => $(k).hidden = !closet);
+      tray.hidden = closet; app.classList.toggle('studio', closet); CLOSET.forEach(k => $(k).hidden = !closet);
       build(); renderTray(); tray.scrollLeft = 0;
       BO.stage.layout();                // phòng thay đồ có khung hình riêng nên tính lại sân khấu
       BO.emit('room', id);
@@ -301,6 +306,7 @@
       BO.store.save();
     },
     refreshTray: renderTray,
+    redress() { build(); layout(); },      // vẽ lại đồ đạc sau khi đổi nội thất
     wear,
     update(dt) {
       stepBall(dt);

@@ -57,6 +57,8 @@
     pity: 0,                          // số hộp liên tiếp chưa ra đồ Hiếm
     pantry: { rice: 2, carrot: 2, veg: 2, egg: 2, tomato: 1, dairy: 1, strawberry: 1 },      // nguyên liệu tặng lúc mới chơi
     dishes: { milk: 1 },              // món đã nấu, cất trong tủ lạnh
+    furni: [],                        // nội thất đã mua, ghi dạng phòng.chỗ.bộ
+    decor: Object.fromEntries(Object.entries(BO.DECOR).map(([r, slots]) => [r, Object.fromEntries(Object.keys(slots).map(k => [k, 'bunny']))])),
     risk: 0, sick: null,              // nguy cơ bệnh, và { type, done, rest } khi đang ốm
     settings: { bgm: true, sfx: true, track: 0, songs: BO.audio.songs },
     guided: false,                    // đã xem hướng dẫn chưa
@@ -81,6 +83,10 @@
     s.pity = Math.floor(num(raw.pity, 0, 0, BO.GACHA.pity - 1));
     s.pantry = counts(raw.pantry, Object.keys(BO.GROCERY), s.pantry);
     s.dishes = counts(raw.dishes, BO.DISHES.map(d => d.id), s.dishes);
+    for (const r in s.decor) for (const k in s.decor[r]) {
+      for (const set in BO.SETS) if (set !== 'bunny' && Array.isArray(raw.furni) && raw.furni.includes(`${r}.${k}.${set}`)) s.furni.push(`${r}.${k}.${set}`);
+      if (s.furni.includes(`${r}.${k}.${raw.decor?.[r]?.[k]}`)) s.decor[r][k] = raw.decor[r][k];
+    }
     s.risk = num(raw.risk, 0, -100, 100);
     const ill = Object.hasOwn(BO.SICK, raw.sick?.type) && BO.SICK[raw.sick.type];
     if (ill) s.sick = { type: raw.sick.type, rest: num(raw.sick.rest, 0, 0, 999), done: Object.fromEntries(ill.tasks.filter(t => raw.sick.done?.[t] === true).map(t => [t, true])) };
@@ -199,6 +205,26 @@
       for (const id of dish.need) if (!--p[id]) delete p[id];
       d[dish.id] = Math.min(99, (d[dish.id] || 0) + portions);
       eco.exp(8 + portions * 4); eco.quest('cook');
+      return true;
+    },
+    /* ---------- Nội thất ---------- looks = { chỗ: bộ } */
+    hasDecor: (room, slot, set) => set === 'bunny' || BO.state.furni.includes(`${room}.${slot}.${set}`),
+    /* Mua xong mà cả phòng cùng một bộ thì trả về tên bộ đó */
+    oneSet(room, looks) {
+      const all = Object.values({ ...BO.state.decor[room], ...looks });
+      return all[0] !== 'bunny' && all.every(s => s === all[0]) ? all[0] : '';
+    },
+    decorCost(room, looks, whole = !!eco.oneSet(room, looks)) {
+      const sum = Object.entries(looks).reduce((n, [k, set]) => n + (eco.hasDecor(room, k, set) ? 0 : BO.DECOR[room][k].price), 0);
+      return whole ? Math.round(sum * (1 - C.setOff / 100) / 5) * 5 : sum;
+    },
+    furnish(room, looks) {
+      if (!eco.spend(eco.decorCost(room, looks))) return false;
+      const s = BO.state;
+      for (const [k, set] of Object.entries(looks)) {
+        if (!eco.hasDecor(room, k, set)) { s.furni.push(`${room}.${k}.${set}`); eco.exp(8); }
+        s.decor[room][k] = set;
+      }
       return true;
     },
     /* Mở một hộp mù. Kết quả được ghi vào save ngay, hoạt cảnh chỉ để xem,

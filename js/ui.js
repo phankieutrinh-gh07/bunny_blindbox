@@ -118,7 +118,7 @@
   $('guideBtn').onclick = () => { toggleMenu(false); BO.audio.sfx('click'); BO.guide.open(); };
   $('resetBtn').onclick = () => openSheet('Chơi lại từ đầu?', `<p>Cấp độ, xu và tủ đồ của ${BO.NAME} sẽ bị xoá và không lấy lại được.</p><div class="row"><button class="btn plain" id="noReset">Giữ lại</button><button class="btn danger" id="yesReset">Xoá và chơi lại</button></div>`, root => {
     root.querySelector('#noReset').onclick = closeSheet;
-    root.querySelector('#yesReset').onclick = () => { closeSheet(); BO.store.reset(); BO.pet.render(); BO.ui.refresh(); BO.care.sync(); BO.rooms.refreshTray(); toast(`${BO.NAME} đã sẵn sàng cho khởi đầu mới`); };
+    root.querySelector('#yesReset').onclick = () => { closeSheet(); BO.store.reset(); BO.pet.render(); BO.ui.refresh(); BO.care.sync(); BO.rooms.redress(); BO.rooms.refreshTray(); toast(`${BO.NAME} đã sẵn sàng cho khởi đầu mới`); };
   });
 
   /* ---------- Sự kiện từ lõi ---------- */

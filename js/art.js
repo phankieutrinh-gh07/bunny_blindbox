@@ -68,9 +68,10 @@
   const STATES = { window: 'night', lamp: 'glow', tv: 'tv-on' }, cache = {};
   BO.assets = {
     size: id => BO.ART[id],
+    pic: (id, cls = '') => img(prop(id), cls, ...BO.ART[id]),      // ảnh tĩnh, không có trạng thái đêm hay sáng đèn
     html(id, cls = '') {
-      const [w, h] = BO.ART[id], base = img(prop(id), cls, w, h);
-      return STATES[id] ? `<span class="stack">${base}${img(prop(id + '_on'), STATES[id], w, h)}</span>` : base;
+      const [w, h] = BO.ART[id], base = img(prop(id), cls, w, h), on = STATES[id.split('_')[0]];      // lamp_moon cũng sáng tắt như lamp
+      return on ? `<span class="stack">${base}${img(prop(id + '_on'), on, w, h)}</span>` : base;
     },
     image(id) {                                       // ảnh cho canvas
       if (!cache[id]) { const [w, h] = BO.ART[id], i = new Image(); i.src = prop(id); cache[id] = { img: i, w, h }; }

@@ -35,6 +35,7 @@
       ['porridge', 'Nấu sẵn một phần cháo', 'Món đã nấu cất được trong bếp, lúc ốm có ăn liền.'],
       ['pot', 'Tắt bếp đúng vùng xanh', 'Một lần nấu được tới 2 phần.'],
       ['coin', 'Hết xu thì chơi mini-game', 'Nhận thêm xu và đá quý ở Nhiệm vụ mỗi ngày.'],
+      ['decor', 'Trang trí phòng ngủ', 'Đổi tường, giường, đèn bằng xu. Chạm để xem thử trước, đủ bộ thì được giảm giá.'],
       ['i_quest', 'Chăm kỹ trước khi thoát game', 'Tắt game rồi các chỉ số vẫn giảm chậm.'],
     ]) },
   ];

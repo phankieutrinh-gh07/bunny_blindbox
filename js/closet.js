@@ -83,7 +83,7 @@
   });
   $('prevItem').onclick = act(() => step(-1)); $('nextItem').onclick = act(() => step(1));
   $('mixBtn').onclick = act(shuffle); $('bagBtn').onclick = act(() => BO.gacha.open());
-  $('doneBtn').onclick = act(() => { BO.rooms.go(back); BO.pet.say(BO.pick(['Lên đồ xong rồi!', 'Xinh quá đi!', 'Mình đi chơi thôi!']), 2000); });
+  $('doneBtn').onclick = act(() => { if (BO.decor.active) return BO.decor.close(); BO.rooms.go(back); BO.pet.say(BO.pick(['Lên đồ xong rồi!', 'Xinh quá đi!', 'Mình đi chơi thôi!']), 2000); });
 
   BO.closet = {
     render,

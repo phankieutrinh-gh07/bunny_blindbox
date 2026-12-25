@@ -11,7 +11,7 @@ const SOUNDS = [...music.map(m => m.file), ...Object.values(at), ...Object.value
 const CACHE = 'bo-oi-v6', TIMEOUT = 3000;
 const FILES = [
   './', 'index.html', 'manifest.json', 'css/style.css', 'css/unbox.css',
-  ...['config', 'sounds', 'art-data', 'core', 'audio', 'doll', 'art', 'stage', 'pet', 'rooms', 'minigame', 'game-hens', 'game-blocks', 'ui', 'unbox', 'gacha', 'closet', 'kitchen', 'care', 'guide', 'main', 'pwa'].map(f => `js/${f}.js`),
+  ...['config', 'sounds', 'art-data', 'core', 'audio', 'doll', 'art', 'stage', 'pet', 'rooms', 'minigame', 'game-hens', 'game-blocks', 'ui', 'unbox', 'gacha', 'closet', 'decor', 'kitchen', 'care', 'guide', 'main', 'pwa'].map(f => `js/${f}.js`),
   'fonts/baloo2-latin.woff2', 'fonts/baloo2-vietnamese.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
   ...BO.IMAGES,

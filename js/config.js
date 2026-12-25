@@ -16,6 +16,7 @@ BO.CONFIG = {
   miniCoin: 3,            // xu cho mỗi điểm trong Hứng kẹo (game khác đặt ở dòng coin trong file game)
   /* Bệnh: mỗi phút một chỉ số thấp thêm risk điểm nguy cơ, để người ướt thêm wet điểm, hết thấp thì bớt ease điểm. Đủ 100 là ốm.
      immune = điểm miễn dịch sau khi khỏi, rest = số giây cần ngủ, decay = chỉ số tụt nhanh hơn bao nhiêu lần lúc ốm */
+  setOff: 10,             // mua cho đủ bộ nội thất thì giảm bao nhiêu phần trăm
   sick: { risk: 14, wet: 80, ease: 20, immune: 80, rest: 12, decay: 1.25, reward: { coin: 30, exp: 60, fun: 20 } },
 };
 
@@ -159,6 +160,28 @@ BO.HAIR_COLORS = {
   blonde: { name: 'Vàng bơ',      c: ['#F8E0A6', '#E8C67F', '#B28D4E', '#F6B0B0', '#B8686C'] },
   mint:   { name: 'Xanh bạc hà',  c: ['#C5E5D3', '#A3CFB8', '#64987F', '#FBDD92', '#B08C46'] },
   blue:   { name: 'Xanh trời',    c: ['#C5DCF1', '#A4C3E0', '#6887AB', '#FFFDF6', '#8FA6C0'] },
+};
+
+/* ---------- Trang trí phòng ----------
+   SETS = các bộ nội thất, bunny là bộ có sẵn. DECOR[phòng][chỗ] = tên, giá một món (xu), các hình bị thay.
+   Thêm bộ mới: thêm một dòng ở đây, vẽ hình <món>_<bộ> trong tools/art-decor.js, thêm màu tường trong style.css.
+   Mở thêm phòng khác: thêm phòng đó vào DECOR và một nút Trang trí trong khay của phòng (rooms.js). */
+BO.SETS = {
+  bunny:  { name: 'Thỏ hồng' },
+  cloud:  { name: 'Mây trời' },
+  forest: { name: 'Vườn nấm' },
+  moon:   { name: 'Đêm trăng' },
+};
+BO.DECOR = {
+  bedroom: {
+    wall:    { name: 'Tường và sàn', price: 120, art: [] },
+    bed:     { name: 'Giường',       price: 200, art: ['bedBack', 'bedFront'] },
+    window:  { name: 'Cửa sổ',       price: 100, art: ['window'] },
+    rug:     { name: 'Thảm',         price: 80,  art: ['rug'] },
+    lamp:    { name: 'Đèn',          price: 80,  art: ['lamp'] },
+    picture: { name: 'Tranh',        price: 60,  art: ['picture'] },
+    shelf:   { name: 'Kệ',           price: 90,  art: ['shelf'] },
+  },
 };
 
 BO.QUESTS = [

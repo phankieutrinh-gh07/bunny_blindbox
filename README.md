@@ -4,7 +4,7 @@
 
 Game nuôi thú ảo 2D chạy trên trình duyệt. HTML, CSS và JavaScript thuần, không cần build, không cần thư viện.
 
-Có 3 mini-game kiếm xu (Hứng kẹo, Bắn gà không gian, Xếp khối kẹo), chợ và bếp để tự nấu 10 món ăn, 3 loại bệnh cần thuốc và chăm sóc, hộp mù quần áo.
+Có 3 mini-game kiếm xu (Hứng kẹo, Bắn gà không gian, Xếp khối kẹo), chợ và bếp để tự nấu 10 món ăn, 3 loại bệnh cần thuốc và chăm sóc, hộp mù quần áo, trang trí phòng ngủ với 4 bộ nội thất.
 
 Toàn bộ hình theo kiểu 2D phẳng. Nhân vật dựng theo hình gốc chưa có tóc và quần áo (`tools/src/nhan-vat-goc.png`), có 9 kiểu tóc và 8 màu tóc đổi tự do. Có 41 món quần áo và phụ kiện, 12 món cắt từ tranh bạn vẽ. Phòng ốc, nhạc và hiệu ứng âm thanh làm riêng cho game này.
 
@@ -66,6 +66,7 @@ js/stage.js         Scale thế giới, hạt và chữ bay, kéo-thả
 js/pet.js           State machine của Bunny, vùng chạm, ăn, tắm, ngủ
 js/rooms.js         Dữ liệu 5 phòng, khay đồ, luật mặc đồ, vật lý quả bóng
 js/closet.js        Tủ đồ: hàng ngăn, lưới món, màu tóc, mũi tên, phối ngẫu nhiên
+js/decor.js         Trang trí phòng: xem thử nội thất, mua bằng xu
 js/minigame.js      Khung chung của mini-game (điểm, tạm dừng, thưởng, chọn game) và game Hứng kẹo
 js/game-hens.js     Mini-game Bắn gà không gian
 js/game-blocks.js   Mini-game Xếp khối kẹo
@@ -126,6 +127,14 @@ Có hai máy trạng thái độc lập, dùng chung lớp `BO.FSM`.
 - Nguy cơ bệnh tăng khi No bụng, Sạch sẽ hoặc Năng lượng dưới 25%, và khi tắm xong không lau khô. Đủ 100 điểm là ốm. Các con số nằm ở `BO.CONFIG.sick`.
 - Mỗi bệnh có 4 việc phải làm (`BO.SICK[...].tasks`), làm hết là khỏi. Hết xu thì thuốc được tặng, nên không bao giờ bị kẹt.
 
+## Trang trí phòng
+
+Hiện có phòng ngủ: 7 chỗ đổi được (tường và sàn, giường, cửa sổ, thảm, đèn, tranh, kệ) và 4 bộ, bộ Thỏ hồng có sẵn.
+
+- **Giá** từng chỗ nằm ở `BO.DECOR` trong `js/config.js`. Mua cho đủ bộ được giảm `BO.CONFIG.setOff` phần trăm, chỉ tính những món chưa có.
+- **Thêm bộ mới**: thêm một dòng vào `BO.SETS`, thêm màu tường và sàn `[data-wall=<bộ>]` trong `css/style.css`, thêm hình `<món>_<bộ>` cùng kích thước món gốc (ví dụ `lamp_moon`) trong `tools/art-decor.js`. Xuất hình bằng `Bake.only(['lamp_moon'])` ở trang xưởng hình.
+- **Mở thêm phòng**: thêm phòng đó vào `BO.DECOR` và một nút Trang trí vào khay của phòng trong `js/rooms.js`.
+
 ## Nhạc và tiếng của bạn
 
 1. Chép file nhạc vào `assets/sound/` (.mp3, .m4a, .wav, .ogg).
@@ -162,8 +171,9 @@ Mọi hình là một file `.webp` nền trong suốt. Muốn đổi món nào t
 - Bunny và tóc: hình vector trong `js/doll.js`. Tên kiểu tóc nằm ở `BO.HAIRS`, màu tóc ở `BO.HAIR_COLORS` trong `js/config.js`. Xem trước bằng `tools/doll.html`.
 - Thêm món mới: thêm một dòng vào `BO.OUTFITS`, thêm hình và vị trí. Món tự vào đúng ngăn tủ theo `slot`.
 - Hộp mù: `assets/box/`. Dải xé nằm từ y 56 tới 90 trên mặt hộp 240x320.
-- Sửa hình trong `tools/art-src.js` thì xuất lại: chạy `tools\bake.ps1`, mở http://localhost:8130/tools/bake.html rồi gọi lần lượt `Bake.run(0)` tới `Bake.run(4)` trong Console.
+- Sửa hình trong `tools/art-src.js` thì xuất lại: chạy `tools\bake.ps1`, mở http://localhost:8130/tools/bake.html rồi gọi lần lượt `Bake.run(0)` tới `Bake.run(4)` trong Console. Chỉ sửa vài đồ vật thì gọi `Bake.only(['bedBack', 'lamp'])`.
 - Tỉ lệ rơi, giá hộp và xu hoàn lại nằm ở `BO.RARITY` và `BO.GACHA` trong `js/config.js`.
+
 ## Checklist tối ưu
 
 Đã có trong code:

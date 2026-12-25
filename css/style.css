@@ -19,6 +19,12 @@ svg,img{display:block;max-width:100%}img{height:auto;object-fit:contain}
 #app[data-room=bathroom]{--wall:linear-gradient(#DCD1EC 3px,transparent 3px) 0 0/72px 72px,linear-gradient(90deg,#DCD1EC 3px,transparent 3px) 0 0/72px 72px,#F1ECF9;--ground:#DDD0EF}
 #app[data-room=kitchen]{--wall:radial-gradient(circle 5px,#F5DDBB 96%,transparent) 0 0/56px 56px,radial-gradient(circle 5px,#F5DDBB 96%,transparent) 28px 28px/56px 56px,#FFF5E4;--ground:#F7D3AF}
 #app[data-room=playroom]{--wall:repeating-linear-gradient(90deg,#FFF3ED 0 52px,#FFE5E0 52px 104px);--ground:#F8CFC9}
+/* Tường và sàn theo bộ nội thất. .mini là góc phòng thu nhỏ trong bảng Trang trí */
+.mini [data-wall]{--wall:var(--hearts) 0 0/116px,#FFEFE9;--ground:#F8D8C5}
+:is(#app,.mini *)[data-wall=cloud]{--wall:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='116'%3E%3Cpath d='M18 40C8 40 7 28 17 27C18 16 30 13 36 21C43 14 55 19 54 28C64 28 64 40 54 40ZM84 98C74 98 73 86 83 85C84 74 96 71 102 79C109 72 121 77 120 86C130 86 130 98 120 98Z' fill='%23fff' fill-opacity='.85'/%3E%3C/svg%3E") 0 0/132px 116px,#D5E9F6;--ground:#CFE3F2;
+  --plank:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='108'%3E%3Cpath d='M0 0H75V54H0ZM150 0H225V54H150ZM75 54H150V108H75ZM225 54H300V108H225Z' fill='%23fff' fill-opacity='.55'/%3E%3C/svg%3E")}
+:is(#app,.mini *)[data-wall=forest]{--wall:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116' height='116'%3E%3Cg fill='%23B4D3A2' fill-opacity='.62'%3E%3Cpath d='M29 46V24M29 40Q15 40 13 27Q27 26 29 40ZM29 34Q43 34 45 21Q31 20 29 34ZM29 26Q23 17 29 9Q35 17 29 26ZM87 104Q73 104 71 91Q85 90 87 104ZM87 98Q101 98 103 85Q89 84 87 98ZM87 90Q81 81 87 73Q93 81 87 90Z'/%3E%3Cpath d='M27.500 26H30.500V48H27.500ZM85.500 90H88.500V112H85.500Z'/%3E%3C/g%3E%3C/svg%3E") 0 0/116px,#EFF5E2;--ground:#ECCFA8}
+:is(#app,.mini *)[data-wall=moon]{--wall:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116' height='116'%3E%3Cg fill='%23fff' fill-opacity='.85'%3E%3Cpath d='M29 14Q31 27 42 29Q31 31 29 44Q27 31 16 29Q27 27 29 14Z'/%3E%3Cpath d='M91 70A17 17 0 1 0 91 102A19 19 0 0 1 91 70Z'/%3E%3Cpath d='M86 20Q87 27 93 28Q87 29 86 36Q85 29 79 28Q85 27 86 20ZM28 80Q29 87 35 88Q29 89 28 96Q27 89 21 88Q27 87 28 80Z'/%3E%3C/g%3E%3C/svg%3E") 0 0/116px,#DDD3F3;--ground:#CDBFE8}
 #app[data-room=dressup]{--wall:var(--hearts) 0 0/116px,#FFE8DA;--ground:#F5D2BA}
 
 /* ---------- Lớp 0: tường và sàn ---------- */
@@ -156,22 +162,36 @@ button.prop{pointer-events:auto}button.prop:active{transform:scale(.98)}
 :is(.corner,.arrow,#doneBtn,.round,#tabs button:not(.on),.tile):active{transform:scale(.96)}
 #closet{display:flex;flex-direction:column;gap:10px;height:clamp(230px,41vh,500px);min-height:0}
 #sickBtn{left:14px;animation:wiggle 3.4s infinite;background:#FFE3DF}#sickBtn b{font-size:15px;line-height:1;color:var(--red)}[data-room=dressup] #sickBtn{top:128px}
-#cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:none}#cats::-webkit-scrollbar{display:none}
-#cats button{flex:1 0 58px;height:50px;padding:5px;border:3px solid #F6BDB8;border-radius:15px;background:var(--paper);color:var(--coral)}
-#cats svg{height:100%;margin:0 auto}
-#cats .on{background:#F6BDB8;color:#fff}
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:none}.cats::-webkit-scrollbar{display:none}
+.cats button{flex:1 0 58px;height:50px;padding:5px;border:3px solid #F6BDB8;border-radius:15px;background:var(--paper);color:var(--coral)}
+.cats svg{height:100%;margin:0 auto}
+.cats .on{background:#F6BDB8;color:#fff}
 #swatches{display:flex;gap:4px;flex:none;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
 #swatches button{flex:none;width:44px;height:44px;padding:5px;border-radius:50%}
 #swatches button::before{content:"";display:block;box-sizing:border-box;height:100%;border-radius:50%;background:var(--c);border:3px solid var(--e)}
 #swatches .on{outline:3px solid var(--coral);outline-offset:-3px}
-#grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start;overflow-y:scroll;overscroll-behavior:contain;padding:2px 12px 6px 0}
-#grid::-webkit-scrollbar{width:14px}#grid::-webkit-scrollbar-track{background:var(--sand);border-radius:7px;border:4px solid var(--paper)}#grid::-webkit-scrollbar-thumb{background:var(--pink);border-radius:7px;min-height:48px}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start;overflow-y:scroll;overscroll-behavior:contain;padding:2px 12px 6px 0}
+.grid::-webkit-scrollbar{width:14px}.grid::-webkit-scrollbar-track{background:var(--sand);border-radius:7px;border:4px solid var(--paper)}.grid::-webkit-scrollbar-thumb{background:var(--pink);border-radius:7px;min-height:48px}
 .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 6px 7px;border:4px solid transparent;border-radius:20px;background:var(--cream);font-size:14px;line-height:1.15;touch-action:pan-y}
 .tile .pic{display:grid;place-items:center;width:100%;height:clamp(66px,11.5vh,112px)}.tile .pic>*{width:84%;height:100%;object-fit:contain}
 .tile.on{border-color:var(--coral);background:#FFE3DF}
 .tile.on::after{content:"";position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.500L10.500 16L17 8.500' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .tile.locked{background:#F8F2E8}.tile.locked .pic{filter:brightness(0);opacity:.13}.tile.locked .nm{color:var(--soft)}
 .tile .lock{position:absolute;top:8px;right:8px;width:22px;height:22px}
+
+/* ---------- Trang trí phòng ---------- */
+#decor{display:flex;flex-direction:column;gap:10px;min-height:0}
+#dcats button{flex:1 1 0}
+#dgrid{flex:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow:visible;padding:0}#dgrid .pic{height:clamp(56px,9.5vh,96px)}#dgrid .tile{gap:2px;padding:8px 5px 6px}
+.cost{display:flex;align-items:center;justify-content:center;gap:3px;min-height:20px;font-size:13px;color:var(--soft)}.cost img{width:16px}
+.tile.test{border:4px dashed var(--coral);background:#FFF1EE}
+.mini{position:relative;overflow:hidden;border:3px solid var(--edge);border-radius:14px}.tile .pic>.mini{width:100%}
+.mini>span{position:absolute;left:0;top:0;width:300%;height:300%;transform:scale(.33334);transform-origin:0 0;background:var(--wall)}
+.mini u{position:absolute;inset:62% 0 0;border-top:9px solid var(--edge);background:var(--plank) 0 0/300px 108px,var(--ground)}
+.mini img{position:absolute;height:auto}.mini .bedBack{left:5%;bottom:13%;width:54%}.mini .bedFront{left:5%;bottom:8%;width:54%}.mini .window{right:8%;top:5%;width:29%}.mini .lamp{right:6%;bottom:9%;width:17%}.mini .picture{left:42%;top:7%;width:13%}.mini .shelf{display:none}
+.pair{position:relative;aspect-ratio:4/3}.pair img{position:absolute;left:0;width:100%;height:auto}.pair .bedBack{bottom:4%}.pair .bedFront{bottom:0}.tile .pic>.pair{width:auto;max-width:100%}
+#dbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:50px}#dbar p{flex:1;line-height:1.2;font-size:15px;color:var(--soft)}#dbar b{display:block;font-size:17px;color:var(--ink)}#dbar small{font-size:14px}#dbar .btn{flex:none;padding:8px 16px}
+.decorating .nightfall{opacity:0}
 
 #fx{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
 .ghost{position:absolute;left:0;top:0;width:clamp(64px,11vmin,104px)}.ghost img{width:100%;height:auto}
@@ -275,16 +295,17 @@ dialog>.head{display:flex;align-items:center;justify-content:space-between;margi
 /* ---------- Đáp ứng ---------- */
 @media(max-width:1180px){.lbl span{display:none}}
 @media(max-width:900px){#gauges{order:3;width:100%;justify-content:space-between}#tabs{max-width:none}}
-@media(min-width:700px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-/* Phòng thay đồ, màn hình dọc: cất bớt chỉ số để nhân vật và tủ đồ có chỗ */
-@media(max-aspect-ratio:21/20){[data-room=dressup] #gauges{display:none}[data-room=dressup] #roomHint{display:none}}
-/* Phòng thay đồ, màn hình ngang: tủ đồ nằm bên phải */
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Phòng thay đồ và chế độ trang trí, màn hình dọc: cất bớt chỉ số cho rộng chỗ */
+@media(max-aspect-ratio:21/20){.studio :is(#gauges,#roomHint){display:none}}
+/* Phòng thay đồ và chế độ trang trí, màn hình ngang: bảng chọn nằm bên phải */
 @media(min-aspect-ratio:21/20){
-  #app[data-room=dressup]{grid-template:auto minmax(0,1fr)/minmax(0,1fr) clamp(330px,42vw,600px)}
-  [data-room=dressup] #hud{grid-column:1/3}[data-room=dressup] #stage{grid-area:2/1}
-  [data-room=dressup] #dock{grid-area:2/2;margin-top:34px;min-height:0}[data-room=dressup] .panel{border-left:var(--line);border-top-left-radius:20px}[data-room=dressup] .strip{padding-left:26px}
-  [data-room=dressup] #closet{height:100%}[data-room=dressup] #roomHint{display:none}[data-room=dressup] .panel{align-content:stretch}
-  #grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+  #app.studio{grid-template:auto minmax(0,1fr)/minmax(0,1fr) clamp(330px,42vw,600px)}
+  .studio #hud{grid-column:1/3}.studio #stage{grid-area:2/1}
+  .studio #dock{grid-area:2/2;margin-top:34px;min-height:0}.studio .panel{border-left:var(--line);border-top-left-radius:20px}.studio .strip{padding-left:26px}
+  .studio #closet{height:100%}.studio #roomHint{display:none}.studio .panel{align-content:stretch}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+  #dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#dgrid .pic{height:clamp(66px,17vh,150px)}
 }
 @media(max-width:480px){
   #hud{gap:14px 4px}.wallet{gap:6px}.level{position:relative}.level strong{width:44px;height:44px}
@@ -293,7 +314,8 @@ dialog>.head{display:flex;align-items:center;justify-content:space-between;margi
   #gauges{gap:5px}.gauge{gap:3px;padding:2px 7px 2px 2px}.ring{width:36px;height:36px}.ring>img{inset:8px;width:20px;height:20px}.lbl b{font-size:15px}
   #tabs{gap:3px}#tabs u{display:none}#tabs span::first-letter{text-transform:uppercase}#tabs button{height:54px;font-size:12px;border-radius:15px 15px 0 0}#tabs .on{height:60px}#tabs img{width:30px;height:30px}.strip{gap:6px;padding-inline:8px}#doneBtn{width:44px;height:44px;margin-bottom:8px}
   .panel{padding-inline:12px}.item{width:84px}.corner{width:72px;font-size:13px}.corner img{width:34px;height:34px}#bagBtn{left:8px}#mixBtn{right:8px}.arrow{width:48px;height:62px}#prevItem{left:2px}#nextItem{right:2px}
-  #grid{gap:8px}#cats{gap:6px}#cats button{flex-basis:46px;height:46px}.tile{font-size:13px;border-radius:17px}#swatches{gap:0}
+  #dgrid .tile{padding-inline:1px;border-width:3px}#dgrid .pic{padding-inline:4px}#dbar .btn{padding-inline:13px}
+  .grid{gap:8px}.cats{gap:6px}.cats button{flex-basis:46px;height:46px}.tile{font-size:13px;border-radius:17px}#swatches{gap:0}
   .recipes li{gap:8px}.recipes .pic img{width:50px;height:50px}.recipes .btn{padding:8px 11px;font-size:15px}.need i{width:31px;height:31px}.stalls{grid-template-columns:repeat(3,1fr);gap:8px}.ingr{width:78px}
   .quests li{flex-wrap:wrap}.quests li>div{flex-basis:100%}.quests .btn{margin-left:auto}
   dialog{padding-inline:14px}.cards.album{grid-template-columns:repeat(3,1fr);gap:8px}.card .pic img{width:86px}
@@ -306,7 +328,8 @@ dialog>.head{display:flex;align-items:center;justify-content:space-between;margi
   #tabs button{height:36px;padding:1px}#tabs .on{height:41px}#tabs img{width:30px;height:30px}#tabs span{display:none}#roomHint{display:none}
   .panel{padding-block:5px}.item{min-height:50px;width:auto;padding:2px 12px;flex-direction:row;gap:6px;font-size:13px}.item .pic{margin:0;height:34px}.item .pic>*{height:34px;width:38px}.item em{display:none}
   #toast{top:64px}
-  [data-room=dressup] #dock{margin-top:22px}#doneBtn{width:36px;height:36px;padding:4px;margin-bottom:5px}#closet{gap:6px}#cats button{height:36px;padding:3px}#swatches button{width:36px;height:36px}
+  .studio #dock{margin-top:22px}#doneBtn{width:36px;height:36px;padding:4px;margin-bottom:5px}#closet{gap:6px}.cats button{height:36px;padding:3px}#swatches button{width:36px;height:36px}
+  #decor{gap:6px}#dcats{gap:4px}#dcats button{height:36px}#dgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#dgrid .pic{height:52px}#dgrid .tile{padding:5px 3px 4px;font-size:12px;border-radius:14px}#dbar{min-height:44px}#dbar .btn{min-height:40px;padding:5px 12px}
   .corner{top:24px;width:58px;padding:3px;font-size:12px}.corner img{width:28px;height:28px}.arrow{width:44px;height:56px}.tile .pic{height:62px}
   #pad button{width:56px;height:52px}.miniTip{top:58px}
   #title{flex-direction:row;align-items:center;padding:34px max(3vw,env(safe-area-inset-right,0px)) 10px max(3vw,env(safe-area-inset-left,0px))}#title::before{height:32px}h1 img{max-width:32vw;max-height:60vh}
