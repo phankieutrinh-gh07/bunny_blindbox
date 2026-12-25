@@ -1,0 +1,41 @@
+/* ---------- Hộp mù ----------
+   .bx là hộp giấy 240x320x120 gấp bằng CSS, màu phẳng. out = mặt in ngoài, in = mặt giấy bên trong, low/up = thân dưới và nắp */
+.bx{position:relative;width:240px;height:320px;transform-style:preserve-3d}
+.bx i,.bx .cut,.bx .strip{position:absolute;left:0;top:0;width:240px;height:320px;backface-visibility:hidden;background-size:100% 100%;pointer-events:none}
+.bx i:is(.f-left,.f-right){left:60px;width:120px}.bx i.f-top{top:-60px;height:120px}
+.bx .f-front{transform:translateZ(60px)}.bx .f-front.in{transform:translateZ(60px) rotateY(180deg)}.bx .f-front.strip{transform:translateZ(61px);backface-visibility:visible}
+.bx .f-back{transform:translateZ(-60px) rotateY(180deg)}.bx .f-back.in{transform:translateZ(-60px)}
+.bx .f-left{transform:translateX(-120px) rotateY(-90deg)}.bx .f-left.in{transform:translateX(-120px) rotateY(90deg)}
+.bx .f-right{transform:translateX(120px) rotateY(90deg)}.bx .f-right.in{transform:translateX(120px) rotateY(-90deg)}
+.bx .f-top{transform:rotateX(90deg)}.bx .f-top.in{transform:rotateX(-90deg)}
+.bx i.low{clip-path:inset(56px 0 0)}.bx i.up{clip-path:inset(0 0 264px)}
+.bx .in{background:#F3DFCD;box-shadow:inset 0 0 0 2px var(--edge)}.bx .f-left.in,.bx .f-right.in{background:#E9CFBC}.bx .in.up,.bx .f-top.in{background:#FBEFE0}
+.lid{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 56px -60px}
+/* Hộp nguyên xoay chậm trong bảng Hộp mù */
+.showbox{display:grid;place-items:center;height:264px;margin:0 0 6px;perspective:900px}
+.showbox .bx{grid-area:1/1;z-index:1;margin:-40px 0;scale:.7;animation:turn 9s infinite ease-in-out}
+.showbox::after{content:"";grid-area:1/1;align-self:end;width:200px;height:22px;border-radius:50%;background:var(--sand)}
+@keyframes turn{0%,100%{transform:rotateX(-10deg) rotateY(-34deg)}50%{transform:rotateX(-10deg) rotateY(30deg)}}
+
+/* ---------- Màn khui hộp ---------- */
+#unbox{position:absolute;inset:0;z-index:16;overflow:hidden;background:var(--hearts) 50% 50%/116px,#FFE3DC;touch-action:none}
+.ub-stage{position:absolute;inset:0;display:grid;place-items:center}
+.ub-fit{position:relative;width:240px;height:320px;margin-top:calc(36px*var(--z));scale:var(--z);perspective:1100px;touch-action:none;cursor:grab;outline-offset:26px;border-radius:20px}
+.ub-fit:active{cursor:grabbing}
+.ub-floor{position:absolute;left:-10%;bottom:-44px;width:120%;height:64px;border-radius:50%;background:#F6C3B9}
+.ub-in{position:absolute;left:30px;top:50px;width:180px;height:240px;max-width:none;transform:translate3d(0,10px,0) scale(.8)}
+.bx .ub-glow{top:-190px;height:440px;opacity:0;transform:translateZ(-56px);backface-visibility:visible;clip-path:polygon(18% 100%,82% 100%,128% 0,-28% 0);background:linear-gradient(transparent,color-mix(in srgb,var(--t) 35%,#fff) 60%,#fff)}
+.ub-rays{position:absolute;left:50%;top:50%;width:190vmax;height:190vmax;margin:-95vmax;opacity:0;transition:opacity .5s;background:repeating-conic-gradient(color-mix(in srgb,var(--t) 45%,#fff) 0 10deg,transparent 10deg 20deg);animation:spin 40s linear infinite}
+.ub-rays.on{opacity:.8}
+@keyframes spin{to{transform:rotate(1turn)}}
+.ub-tip{position:absolute;z-index:3;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 136px);padding:8px 20px;border:var(--line);border-radius:24px;background:var(--paper);font-size:18px;font-weight:700;text-align:center;pointer-events:none}.ub-tip:empty{display:none}
+.ub-acts{position:absolute;z-index:3;left:12px;right:12px;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:center;gap:12px;pointer-events:none}.ub-acts>*{pointer-events:auto}
+.ub-x{position:absolute;z-index:4;right:14px;top:calc(14px + env(safe-area-inset-top,0px));width:48px;height:48px;border:var(--line);border-radius:50%;background:var(--paper);font-size:30px;line-height:1}
+.ub-pouch{position:absolute;width:calc(180px*var(--s));height:calc(240px*var(--s));transform:translate(-50%,-50%);cursor:grab;outline-offset:8px;border-radius:14px;touch-action:none}
+.ub-pouch.open{cursor:pointer}
+.ub-foil{position:absolute;left:0;top:0;width:180px;height:240px;scale:var(--s);transform-origin:0 0;pointer-events:none}
+.ub-halo{position:absolute;left:50%;top:36%;width:112%;aspect-ratio:1;border-radius:50%;background:var(--paper);border:5px solid var(--t);opacity:0;transform:translate(-50%,-50%) scale(.6);transition:.35s .25s}.open .ub-halo{opacity:1;transform:translate(-50%,-50%)}
+.ub-item{position:absolute;left:10%;top:6%;width:80%;height:60%;object-fit:contain;opacity:0}
+.ub-name{position:absolute;left:50%;top:80%;width:max(calc(196px*var(--s)),112px);transform:translate(-50%,10px);display:grid;justify-items:center;gap:3px;opacity:0;transition:.3s;font-size:clamp(14px,calc(17px*var(--s)),22px);line-height:1.15;pointer-events:none}.shown .ub-name{opacity:1;transform:translate(-50%,0)}
+.ub-name b{padding:3px 12px;border-radius:14px;background:var(--paper)}
+.ub-name em{font-style:normal;font-size:14px;font-weight:800;padding:0 8px;border-radius:9px;background:var(--paper)}.ub-name em.new{color:#A8323F}

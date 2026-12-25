@@ -1,0 +1,2 @@
+﻿Chép file nhạc (.mp3, .m4a, .wav, .ogg) vào thư mục này,
+rồi ghi tên file vào js\sounds.js.
