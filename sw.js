@@ -1,0 +1,49 @@
+/* Service worker: chơi được khi mất mạng.
+   Có mạng thì lấy bản mới nhất, mất mạng hoặc quá 3 giây thì dùng bản đã lưu.
+   Nhờ vậy sửa code xong chỉ cần tải lại trang, không phải đổi số phiên bản.
+   Thêm file mới vào game thì thêm vào FILES để có sẵn ngay từ lần cài đầu. */
+self.window = self;
+importScripts('js/config.js', 'js/art-data.js');   // để biết các ảnh game dùng
+try { importScripts('js/sounds.js'); } catch { /* ghi sai thì game tự báo, vẫn cài phần còn lại */ }
+const { music = [], at = {}, sfx = {} } = BO.SOUND || {};
+const SOUNDS = [...music.map(m => m.file), ...Object.values(at), ...Object.values(sfx)].filter(Boolean).map(f => 'assets/sound/' + f.split('/').map(encodeURIComponent).join('/'));
+
+const CACHE = 'bo-oi-v6', TIMEOUT = 3000;
+const FILES = [
+  './', 'index.html', 'manifest.json', 'css/style.css', 'css/unbox.css',
+  ...['config', 'sounds', 'art-data', 'core', 'audio', 'doll', 'art', 'stage', 'pet', 'rooms', 'minigame', 'game-hens', 'game-blocks', 'ui', 'unbox', 'gacha', 'closet', 'kitchen', 'care', 'guide', 'main', 'pwa'].map(f => `js/${f}.js`),
+  'fonts/baloo2-latin.woff2', 'fonts/baloo2-vietnamese.woff2',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
+  ...BO.IMAGES,
+];
+const fresh = url => new Request(url, { cache: 'reload' });
+
+self.addEventListener('install', e => e.waitUntil((async () => {
+  const c = await caches.open(CACHE);
+  await c.addAll(FILES.map(fresh));   // thiếu một file lõi thì không cài, tránh bản offline bị hỏng
+  await Promise.allSettled([...new Set(SOUNDS)].map(u => c.add(fresh(u))));      // thiếu file nhạc thì vẫn chơi được
+  await self.skipWaiting();
+})()));
+
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith('bo-oi-') && k !== CACHE) await caches.delete(k);
+  await self.clients.claim();
+})()));
+
+self.addEventListener('fetch', e => {
+  const { request: r } = e;
+  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE);
+    const net = fetch(r, { cache: 'no-cache' }).then(async res => {
+      if (res.ok) await c.put(r, res.clone()).catch(() => {});   // hết dung lượng thì bỏ qua
+      return res;
+    });
+    e.waitUntil(net.catch(() => {}));
+    const late = new Promise((_, no) => setTimeout(no, TIMEOUT));
+    const live = await Promise.race([net, late]).catch(() => null);
+    if (live?.ok) return live;
+    const saved = await c.match(r, { ignoreSearch: true }) || (r.mode === 'navigate' && await c.match('./'));
+    return saved || live || net;
+  })());
+});

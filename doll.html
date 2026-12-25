@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Xem thử nhân vật</title>
+<style>body{margin:0;background:#F7F1E6;font:14px system-ui;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}figure{margin:0;text-align:center}svg{display:block;overflow:visible}.e-happy,.e-shut,.brow,.m-sad,.m-open,.m-cat{opacity:0}</style>
+<body><script src="/js/config.js"></script><script src="/js/doll.js"></script>
+<script>
+const D=BO.doll, q=new URLSearchParams(location.search), W=+q.get('w')||230;
+const add=(html,name)=>{const f=document.createElement('figure');f.innerHTML=html+name;document.body.append(f);};
+const pet=(h,c)=>D.svg(`<g style="${D.vars(c)}">${D.back(h)}${D.body}${D.tails(h)}${D.skull}${D.eyes}${D.mouth}${D.front(h)}${D.FACE.brow}</g>`,'-20 -10 340 350',`width="${W}"`);
+if(q.has('base')){add('<img src="/tools/src/nhan-vat-goc.png" width="400">','hình 3');add(D.svg(D.body+D.skull+D.eyes+D.mouth+D.FACE.brow,'20 20 260 325','width="400"'),'vẽ lại');}
+else BO.HAIRS.forEach((h,i)=>add(pet(h.id,q.get('c')||Object.keys(BO.HAIR_COLORS)[i%8]),h.id));
+</script></html>

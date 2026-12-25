@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bunny Blind Bag</title>
+<meta name="claude:search" content="Bunny Blind Bag là game nuôi thú ảo 2D bằng tiếng Việt, phong cách 2D dễ thương. Người chơi chăm cô bé Bunny, thay kiểu tóc và phối quần áo: đi chợ mua nguyên liệu và tự nấu ăn, tắm, ru ngủ, chăm sóc khi bị ốm, chơi mini-game Hứng kẹo, Bắn gà không gian, Xếp khối kẹo kiếm xu rồi xé hộp mù gacha lấy quần áo, giày dép, phụ kiện. Có cấp độ, nhiệm vụ hằng ngày và nhạc nền. Virtual pet, dress-up, blind bag game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffc9c8">
+<meta name="apple-mobile-web-app-title" content="Bunny Bag">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bunny Blind Bag">
+<meta property="og:description" content="Chăm bé Bunny, nấu ăn, chơi mini-game và xé túi mù lấy quần áo.">
+<!-- Có địa chỉ web rồi thì ghi đủ cả địa chỉ vào đây, ví dụ https://ten-cua-ban.vercel.app/icons/share.png, để Zalo và Facebook hiện được ảnh -->
+<meta property="og:image" content="icons/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/unbox.css">
+</head>
+<body>
+<div id="app" data-screen="boot" data-room="bedroom">
+  <div class="wall"></div><div class="floor"></div>
+
+  <header id="hud">
+    <div class="level" aria-label="Cấp độ"><strong id="lv">1</strong><span class="exp"><i id="expBar"></i><small id="expTxt"></small></span></div>
+    <div id="gauges"></div>
+    <div class="wallet">
+      <div class="purse" data-art="coin"><b id="coinTxt"></b><button type="button" id="addCoin" data-art="i_plus" aria-label="Kiếm thêm xu"></button></div>
+      <div class="purse" data-art="gem"><b id="gemTxt"></b><button type="button" id="addGem" data-art="i_plus" aria-label="Kiếm đá quý qua nhiệm vụ"></button></div>
+      <button type="button" class="round" id="questBtn" data-art="i_quest" aria-label="Nhiệm vụ"></button>
+      <button type="button" class="round" id="gear" data-art="i_gear" aria-label="Cài đặt" aria-expanded="false" aria-controls="settings"></button>
+    </div>
+    <div id="settings" role="group" aria-label="Cài đặt" hidden>
+      <button type="button" id="bgm" role="switch" data-art="i_note"><span>Nhạc nền</span><b></b></button>
+      <div class="track" data-art="i_track"><span>Đổi bài<small id="trackName"></small></span>
+        <button type="button" id="trackPrev" aria-label="Bài trước">‹</button><button type="button" id="trackNext" aria-label="Bài sau">›</button></div>
+      <button type="button" id="sfx" role="switch" data-art="i_sound"><span>Hiệu ứng</span><b></b></button>
+      <button type="button" id="guideBtn" data-art="i_book"><span>Hướng dẫn</span></button>
+      <button type="button" id="backBtn" data-art="i_back"><span>Về màn hình chính</span></button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="world">
+      <div id="back"></div>
+      <div id="pet" role="button" tabindex="0" aria-label="Bunny. Nhấn Enter để cù bụng" data-state="idle"></div>
+      <div id="front"></div>
+    </div>
+    <div class="nightfall"></div>
+    <button type="button" class="corner" id="sickBtn" data-art="thermo" hidden><span>Chăm sóc</span><b>0/4</b></button>
+    <div id="closetNav" hidden>
+      <button type="button" class="corner" id="bagBtn" data-art="sack"><span>Hộp mù</span></button>
+      <button type="button" class="corner" id="mixBtn" data-art="i_shuffle"><span>Phối đồ</span></button>
+      <button type="button" class="arrow" id="prevItem" aria-label="Món trước"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M36 7Q44 4 44 13V51Q44 60 36 57L9 39Q2 32 9 25Z"/></svg></button>
+      <button type="button" class="arrow" id="nextItem" aria-label="Món sau"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M12 7Q4 4 4 13V51Q4 60 12 57L39 39Q46 32 39 25Z"/></svg></button>
+    </div>
+  </main>
+
+  <footer id="dock">
+    <div class="strip">
+      <nav id="tabs" aria-label="Các phòng"></nav>
+      <button type="button" id="doneBtn" data-art="i_check" aria-label="Xong, ra khỏi phòng thay đồ" hidden></button>
+    </div>
+    <div class="panel">
+      <p id="roomHint"></p>
+      <div id="tray" role="group" aria-label="Đồ dùng trong phòng"></div>
+      <div id="closet" hidden>
+        <div id="cats" role="group" aria-label="Ngăn tủ đồ"></div>
+        <div id="swatches" role="group" aria-label="Màu tóc"></div>
+        <div id="grid" role="group" aria-label="Món đồ trong ngăn"></div>
+      </div>
+    </div>
+  </footer>
+
+  <section id="title">
+    <h1><img src="assets/ui/logo.webp" width="1000" height="594" alt="Bunny Blind Bag" draggable="false"></h1>
+    <div class="menu">
+      <button type="button" class="btn big" id="playBtn">Chơi với Bunny</button>
+      <div class="links">
+        <button type="button" class="link" id="installBtn" hidden>Cài lên máy</button>
+        <button type="button" class="link" id="howBtn">Cách chơi</button>
+        <button type="button" class="link" id="resetBtn">Chơi lại từ đầu</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="mini" aria-label="Mini-game" hidden>
+    <canvas id="miniCanvas"></canvas>
+    <div class="miniTop" id="miniTop"><span>Điểm <b id="miniScore">0</b></span><span id="miniInfo"></span><span class="miniBtns"><button type="button" class="round" id="miniPause" data-art="i_pause" aria-label="Tạm dừng"></button><button type="button" class="btn plain" id="miniQuit">Thoát</button></span></div>
+    <p class="miniTip" id="miniTip"></p>
+    <div id="pad" role="group" aria-label="Nút điều khiển" hidden>
+      <button type="button" class="round left" data-key="ArrowLeft" data-art="i_left" aria-label="Sang trái"></button><button type="button" class="round right" data-key="ArrowRight" data-art="i_left" aria-label="Sang phải"></button><button type="button" class="round soft" data-key="ArrowDown" data-art="i_left" aria-label="Rơi nhanh"></button><button type="button" class="round slam" data-key="Space" data-art="i_slam" aria-label="Thả xuống ngay"></button><button type="button" class="round turn" data-key="ArrowUp" data-art="i_turn" aria-label="Xoay khối"></button>
+    </div>
+    <div id="miniPaused" class="miniBox" hidden><h2>Tạm dừng</h2><div class="row"><button type="button" class="btn plain" id="pauseQuit">Thoát</button><button type="button" class="btn" id="pauseGo">Chơi tiếp</button></div></div>
+    <div id="miniEnd" class="miniBox" hidden><h2 id="miniResult"></h2><p id="miniReward"></p><div class="row"><button type="button" class="btn plain" id="miniHome">Về phòng</button><button type="button" class="btn plain" id="miniBag">Mở hộp mù</button><button type="button" class="btn" id="miniAgain">Chơi lại</button></div></div>
+  </section>
+
+  <section id="cook" aria-label="Nấu ăn" hidden></section>
+
+  <section id="unbox" aria-label="Khui hộp mù" hidden></section>
+
+  <div id="say" role="status" hidden></div>
+  <div id="fx" aria-hidden="true"></div>
+  <div id="toast" role="status"></div>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="head"><h2 id="sheetTitle"></h2><button type="button" id="sheetClose" aria-label="Đóng">×</button></div>
+  <div id="sheetBody"></div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/sounds.js"></script>
+<script src="js/art-data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/doll.js"></script>
+<script src="js/art.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/pet.js"></script>
+<script src="js/rooms.js"></script>
+<script src="js/minigame.js"></script>
+<script src="js/game-hens.js"></script>
+<script src="js/game-blocks.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/unbox.js"></script>
+<script src="js/gacha.js"></script>
+<script src="js/closet.js"></script>
+<script src="js/kitchen.js"></script>
+<script src="js/care.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/main.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>
