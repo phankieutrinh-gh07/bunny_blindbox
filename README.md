@@ -38,7 +38,9 @@ Game là web tĩnh, không có bước build.
 
 1. **GitHub**: mở GitHub Desktop, chọn File > Add local repository, chọn thư mục này, bấm "create a repository", rồi **Publish repository**. Giữ dấu chọn **Keep this code private** nếu không muốn người khác xem code và tranh gốc trong `tools/src`.
 2. **Vercel**: Add New > Project, chọn repository vừa tạo. Framework Preset để **Other**, Build Command để trống, bấm **Deploy**.
-3. Có địa chỉ rồi thì ghi địa chỉ đầy đủ vào dòng `og:image` trong `index.html` để ảnh hiện khi gửi link.
+3. Game đang ở https://bunnyblindbox.vercel.app. Đổi sang địa chỉ khác thì sửa dòng `og:image` trong `index.html` để ảnh hiện khi gửi link.
+
+Các thư mục `css`, `js`, `assets`, `fonts`, `icons` phải giữ nguyên trên GitHub. Nếu mọi file nằm chung ở gốc thì web chỉ hiện chữ, không có hình.
 
 Lần sau sửa game: trong GitHub Desktop bấm **Commit** rồi **Push**, Vercel tự cập nhật.
 
