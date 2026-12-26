@@ -79,7 +79,7 @@
     s.exp = num(raw.exp, 0, 0, 1e6);
     s.coin = Math.floor(num(raw.coin, s.coin, 0, 1e9));
     s.gem = Math.floor(num(raw.gem, s.gem, 0, 1e9));
-    for (const id of ['candy', 'hens', 'blocks']) s.bests[id] = Math.floor(num(raw.bests?.[id] ?? (id === 'candy' ? raw.best : 0), 0, 0, 1e6));      // save cũ chỉ có best của Hứng kẹo
+    for (const id of ['candy', 'hens', 'blocks', 'race']) s.bests[id] = Math.floor(num(raw.bests?.[id] ?? (id === 'candy' ? raw.best : 0), 0, 0, 1e6));      // save cũ chỉ có best của Hứng kẹo
     s.pity = Math.floor(num(raw.pity, 0, 0, BO.GACHA.pity - 1));
     s.pantry = counts(raw.pantry, Object.keys(BO.GROCERY), s.pantry);
     s.dishes = counts(raw.dishes, BO.DISHES.map(d => d.id), s.dishes);

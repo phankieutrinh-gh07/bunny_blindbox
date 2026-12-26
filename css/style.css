@@ -281,6 +281,7 @@ dialog>.head{display:flex;align-items:center;justify-content:space-between;margi
 #mini{position:absolute;inset:0;z-index:12;background:radial-gradient(120% 60% at 50% 112%,#F9C3B4 0 60%,transparent 60.2%),radial-gradient(90% 46% at 12% 106%,#FBD6C9 0 60%,transparent 60.3%),radial-gradient(90% 46% at 88% 106%,#FBD6C9 0 60%,transparent 60.3%),#D9ECF6}
 #mini[data-game=hens]{background:radial-gradient(110% 40% at 50% 112%,#F4C5CF 0 60%,transparent 60.3%),#DAD3F1}
 #mini[data-game=blocks]{background:var(--hearts) 0 0/116px,#FFE3DE}
+#mini[data-game=race]{background:#D9ECF6}
 #miniCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .miniTop{position:absolute;z-index:1;top:calc(10px + env(safe-area-inset-top,0px));left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:18px;line-height:1;white-space:nowrap;pointer-events:none}.miniTop b{font-size:25px}.miniTop button{pointer-events:auto}
 .miniBtns{display:flex;gap:8px;align-items:center}.wide{margin-left:10px}.lives{display:inline-flex;gap:2px;vertical-align:-3px;margin-right:4px}.lives img{width:22px;height:22px}

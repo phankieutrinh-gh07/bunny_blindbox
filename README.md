@@ -4,7 +4,7 @@
 
 Game nuôi thú ảo 2D chạy trên trình duyệt. HTML, CSS và JavaScript thuần, không cần build, không cần thư viện.
 
-Có 3 mini-game kiếm xu (Hứng kẹo, Bắn gà không gian, Xếp khối kẹo), chợ và bếp để tự nấu 10 món ăn, 3 loại bệnh cần thuốc và chăm sóc, hộp mù quần áo, trang trí phòng ngủ với 4 bộ nội thất.
+Có 4 mini-game kiếm xu (Hứng kẹo, Bắn gà không gian, Xếp khối kẹo, Bunny giao rau), chợ và bếp để tự nấu 10 món ăn, 3 loại bệnh cần thuốc và chăm sóc, hộp mù quần áo, trang trí phòng ngủ với 4 bộ nội thất.
 
 Toàn bộ hình theo kiểu 2D phẳng. Nhân vật dựng theo hình gốc chưa có tóc và quần áo (`tools/src/nhan-vat-goc.png`), có 9 kiểu tóc và 8 màu tóc đổi tự do. Có 41 món quần áo và phụ kiện, 12 món cắt từ tranh bạn vẽ. Phòng ốc, nhạc và hiệu ứng âm thanh làm riêng cho game này.
 
@@ -70,6 +70,7 @@ js/decor.js         Trang trí phòng: xem thử nội thất, mua bằng xu
 js/minigame.js      Khung chung của mini-game (điểm, tạm dừng, thưởng, chọn game) và game Hứng kẹo
 js/game-hens.js     Mini-game Bắn gà không gian
 js/game-blocks.js   Mini-game Xếp khối kẹo
+js/game-race.js     Mini-game Bunny giao rau (lái xe né chướng ngại vật)
 js/kitchen.js       Đi chợ, công thức và màn nấu ăn
 js/care.js          Bệnh, tủ thuốc và việc chăm sóc
 js/guide.js         Hướng dẫn 4 trang trước khi vào game
@@ -150,6 +151,8 @@ Lời nằm ở `PAGES` trong `js/guide.js`. Con số, tên bệnh và tên thu�
 ## Thêm mini-game
 
 Tạo một file gọi `BO.mini.add({ id, name, icon, tip, about, coin, start, update })`, thêm vào `index.html`, `sw.js` và danh sách kỷ lục trong `sanitize()` của `js/core.js`. Game tự hiện trong máy chọn game.
+
+Bunny giao rau: loại chướng ngại vật nằm ở `BUMPS`, tốc độ ở `speed()`, cách xếp hàng ở `row()` trong `js/game-race.js`. Muốn đổi hình xe thì vẽ `car` trong `tools/art-src.js` theo cùng khuôn 180x120, giữ chỗ ngồi và tâm bánh xe như ghi chú ở đó.
 
 ## Các lớp hình
 

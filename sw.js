@@ -8,10 +8,10 @@ try { importScripts('js/sounds.js'); } catch { /* ghi sai thì game tự báo, v
 const { music = [], at = {}, sfx = {} } = BO.SOUND || {};
 const SOUNDS = [...music.map(m => m.file), ...Object.values(at), ...Object.values(sfx)].filter(Boolean).map(f => 'assets/sound/' + f.split('/').map(encodeURIComponent).join('/'));
 
-const CACHE = 'bo-oi-v6', TIMEOUT = 3000;
+const CACHE = 'bo-oi-v7', TIMEOUT = 3000;
 const FILES = [
   './', 'index.html', 'manifest.json', 'css/style.css', 'css/unbox.css',
-  ...['config', 'sounds', 'art-data', 'core', 'audio', 'doll', 'art', 'stage', 'pet', 'rooms', 'minigame', 'game-hens', 'game-blocks', 'ui', 'unbox', 'gacha', 'closet', 'decor', 'kitchen', 'care', 'guide', 'main', 'pwa'].map(f => `js/${f}.js`),
+  ...['config', 'sounds', 'art-data', 'core', 'audio', 'doll', 'art', 'stage', 'pet', 'rooms', 'minigame', 'game-hens', 'game-blocks', 'game-race', 'ui', 'unbox', 'gacha', 'closet', 'decor', 'kitchen', 'care', 'guide', 'main', 'pwa'].map(f => `js/${f}.js`),
   'fonts/baloo2-latin.woff2', 'fonts/baloo2-vietnamese.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
   ...BO.IMAGES,

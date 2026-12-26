@@ -1,5 +1,5 @@
 /* Khung chung của mini-game (canvas, điểm, tạm dừng, phát thưởng, máy chọn game) và game "Hứng kẹo".
-   Thêm game mới: BO.mini.add({ id, name, icon, tip, about, coin, start, update, ... }), xem game-hens.js và game-blocks.js. */
+   Thêm game mới: BO.mini.add({ id, name, icon, tip, about, coin, start, update, ... }), xem game-hens.js, game-blocks.js và game-race.js. */
 {
   const $ = id => document.getElementById(id);
   const box = $('mini'), cv = $('miniCanvas'), g = cv.getContext('2d'), end = $('miniEnd'), rest = $('miniPaused'), pad = $('pad');

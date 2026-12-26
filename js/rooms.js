@@ -75,6 +75,7 @@
         { id: 'candy', name: 'Hứng kẹo', tap: () => BO.game.startMini('candy') },
         { id: 'hen', name: 'Bắn gà', tap: () => BO.game.startMini('hens') },
         { id: 'blocks', name: 'Xếp khối', tap: () => BO.game.startMini('blocks') },
+        { id: 'car', name: 'Giao rau', tap: () => BO.game.startMini('race') },
         { id: 'ball', name: 'Bóng', throws: true },
         { id: 'drum', name: 'Trống', toy: ['drum', 'note', 6, 'Tùng tùng xèng!'] },
         { id: 'wand', name: 'Thổi bóng', toy: ['bubble', 'bubble', 14, 'Bong bóng kìa!'] },
