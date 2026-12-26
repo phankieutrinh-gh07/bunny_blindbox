@@ -95,6 +95,7 @@
     if (Array.isArray(raw.owned)) s.owned = BO.OUTFITS.map(o => o.id).filter(id => STARTER.includes(id) || raw.owned.includes(id));
     if (raw.worn && typeof raw.worn === 'object') {
       const start = s.worn; s.worn = { top: null, body: null, feet: null, head: null, face: null, hand: null };
+      if (raw.worn.top === 'sweater') s.worn.top = 'tee';      // áo len đã gỡ khỏi game, ai đang mặc thì đổi sang áo thun
       for (const id of Object.values(raw.worn)) { const o = BO.OUTFITS.find(o => o.id === id); if (o && s.owned.includes(id)) s.worn[o.slot] = id; }      // theo ngăn hiện tại của món
       if (BO.OUTFITS.find(o => o.id === s.worn.body)?.full) s.worn.top = null;
       if (!raw.hair && !s.worn.body) { s.worn.body = start.body; s.worn.top ||= start.top; }      // save cũ, lúc nhân vật còn mặc sẵn váy

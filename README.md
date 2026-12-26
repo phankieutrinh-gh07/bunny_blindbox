@@ -6,7 +6,7 @@ Game nuôi thú ảo 2D chạy trên trình duyệt. HTML, CSS và JavaScript th
 
 Có 4 mini-game kiếm xu (Hứng kẹo, Bắn gà không gian, Xếp khối kẹo, Bunny giao rau), chợ và bếp để tự nấu 10 món ăn, 3 loại bệnh cần thuốc và chăm sóc, hộp mù quần áo, trang trí phòng ngủ với 4 bộ nội thất.
 
-Toàn bộ hình theo kiểu 2D phẳng. Nhân vật dựng theo hình gốc chưa có tóc và quần áo (`tools/src/nhan-vat-goc.png`), có 9 kiểu tóc và 8 màu tóc đổi tự do. Có 41 món quần áo và phụ kiện, 12 món cắt từ tranh bạn vẽ. Phòng ốc, nhạc và hiệu ứng âm thanh làm riêng cho game này.
+Toàn bộ hình theo kiểu 2D phẳng. Nhân vật dựng theo hình gốc chưa có tóc và quần áo (`tools/src/nhan-vat-goc.png`), có 9 kiểu tóc và 8 màu tóc đổi tự do. Có 40 món quần áo và phụ kiện, 12 món cắt từ tranh bạn vẽ, riêng áo thun thỏ (`tee.webp`) là hình bạn vẽ và chép thẳng vào. Phòng ốc, nhạc và hiệu ứng âm thanh làm riêng cho game này.
 
 ## Chạy game
 

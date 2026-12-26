@@ -86,9 +86,8 @@ BO.GACHA = { price: 50, five: 225, pity: 10 };   // đủ 10 hộp chắc chắn
    Hình của từng món là assets/wear/<id>.webp, vị trí nằm trong art-data.js (BO.FIT). */
 BO.OUTFITS = [
   { id: 'blouse',   name: 'Sơ mi cổ sen',     slot: 'top',  rarity: 'common' },
-  { id: 'tee',      name: 'Áo thun dâu',      slot: 'top',  rarity: 'common' },
+  { id: 'tee',      name: 'Áo thun thỏ',      slot: 'top',  rarity: 'common' },
   { id: 'stripe',   name: 'Áo kẻ sọc',        slot: 'top',  rarity: 'common' },
-  { id: 'sweater',  name: 'Áo len trái tim',  slot: 'top',  rarity: 'common' },
   { id: 'cardi',    name: 'Áo khoác len',     slot: 'top',  rarity: 'uncommon' },
   { id: 'vest',     name: 'Gile cà vạt',      slot: 'top',  rarity: 'rare' },
   { id: 'shorts',   name: 'Quần bí hồng',     slot: 'body', rarity: 'common', low: true },

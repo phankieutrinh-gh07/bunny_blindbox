@@ -178,7 +178,8 @@
     const r = await fetch('/js/art-data.js', { method: 'POST', body: js }); return r.status + ' ' + SAVED.size + ' ảnh';
   }
   /* Mỗi chặng dưới một phút. Phải chạy đủ 0-4 theo thứ tự trong cùng một lần mở trang vì data() ghi lại toàn bộ danh sách */
-  const wears = () => BO.OUTFITS.map(o => [o.id, o.slot]), ids = Object.keys(BO.ART);
+  const OWN = ['tee'];      // hình bạn tự vẽ rồi chép thẳng vào assets/wear, không xuất đè lên
+  const wears = () => BO.OUTFITS.filter(o => !OWN.includes(o.id)).map(o => [o.id, o.slot]), ids = Object.keys(BO.ART);
   const STEPS = [
     async s => { for (const [i, k] of wears().slice(0, 12)) await wearOne(i, k, s); }, async s => { for (const [i, k] of wears().slice(12)) await wearOne(i, k, s); await shoes(s); await pairs(s); },
     async s => { for (const i of ids) await prop(i, s); },
