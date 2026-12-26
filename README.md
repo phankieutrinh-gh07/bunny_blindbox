@@ -48,7 +48,9 @@ Lần sau sửa game: trong GitHub Desktop bấm **Commit** rồi **Push**, Verc
 
 ## Logo
 
-Bản gốc là `logo/bunny-blind-bag.svg` (phóng to không vỡ), bản nền trong suốt là `logo/bunny-blind-bag.png`. Logo trong game, trên hộp mù và ảnh chia sẻ `icons/share.png` đều xuất từ file SVG này: chạy `tools\bake.ps1`, mở http://localhost:8130/tools/bake.html rồi gọi `Bake.logo(true)`, `Bake.box(true)`, `Bake.share(true)` trong Console.
+Có hai bản, đều nền trong suốt: `logo/bunny-blind-bag.png` là bản đủ, dùng ở màn hình chính và ảnh chia sẻ `icons/share.jpg`; `logo/bunny-blind-bag-chu.png` là bản chỉ có chữ, in lên hộp mù và túi mù vì chỗ đó nhỏ. Logo cũ còn giữ ở `logo/logo-cu.svg`.
+
+Đổi logo khác: chép đè hai file trên cùng tên, chạy `tools\bake.ps1`, mở http://localhost:8130/tools/bake.html rồi gọi `Bake.logo(true)`, `Bake.box(true)`, `Bake.share(true)` trong Console.
 
 ## Kiến trúc thư mục
 
@@ -87,7 +89,7 @@ js/main.js          State machine cấp game và vòng lặp chính
 js/pwa.js           Đăng ký service worker, nút Cài lên máy
 sw.js               Service worker: lưu file để chơi offline
 manifest.json       Tên, icon, màu khi cài như app
-icons/              Icon app, dựng từ hình Bunny, và ảnh hiện khi gửi link (share.png)
+icons/              Icon app, dựng từ hình Bunny, và ảnh hiện khi gửi link (share.jpg)
 logo/               Logo gốc: SVG và PNG lớn
 fonts/              Baloo 2 (tiếng Việt và latin), giấy phép SIL OFL
 serve.ps1           Máy chủ localhost cho Windows

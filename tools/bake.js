@@ -127,29 +127,28 @@
   const dollOn = async (g, worn, x, y, s) => { const p = await BO.petSprite({ worn, hair: 'buns', hairColor: 'lav' }, 4).done, [X, Y, W, H] = p.pad; g.drawImage(p.img, x + X * s, y + Y * s, W * s, H * s); };
   const K = BO.kit;
 
-  /* Logo: hình gốc là logo/bunny-blind-bag.svg, ở đây chỉ xuất ra bản dùng trong game và bản PNG lớn */
+  /* Logo: logo/bunny-blind-bag.png là bản đủ (màn hình chính, ảnh chia sẻ), logo/bunny-blind-bag-chu.png là bản chỉ có chữ (in lên hộp và túi) */
   async function logo(save) {
-    const i = await G.load('/logo/bunny-blind-bag.svg'), at = w => { const c = G.canvas(w, Math.round(w * i.height / i.width)); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); return c; }, c = at(1000);
-    show('logo', c, 400); if (save) { await out('assets/ui/logo.webp', c, .92); await out('logo/bunny-blind-bag.png', at(1920)); }
+    const i = await G.load('/logo/bunny-blind-bag.png'), c = G.canvas(i.width, i.height); c.getContext('2d').drawImage(i, 0, 0);
+    show('logo', c, 400); if (save) await out('assets/ui/logo.webp', c, .92);
   }
   /* Ảnh hiện ra khi gửi link game qua Zalo, Messenger, Facebook */
   async function share(save) {
-    await fonts(); const W = 1200, H = 630, c = G.canvas(W, H), g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
-    const heart = await svgImg('<path d="M20 34C-2 19 3 4 12 5C17 5 20 10 20 12C20 10 23 5 28 5C37 4 42 19 20 34Z" fill="#fff" stroke="none"/>', '0 0 40 40', 80, 80), logo = await G.load('/logo/bunny-blind-bag.svg'), bag = await G.load('/assets/box/pouch.webp');
+    const W = 1200, H = 630, c = G.canvas(W, H), g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+    const heart = await svgImg('<path d="M20 34C-2 19 3 4 12 5C17 5 20 10 20 12C20 10 23 5 28 5C37 4 42 19 20 34Z" fill="#fff" stroke="none"/>', '0 0 40 40', 80, 80), logo = await G.load('/logo/bunny-blind-bag.png'), bag = await G.load('/assets/box/pouch.webp');
     g.fillStyle = '#FFC4C8'; g.fillRect(0, 0, W, H); g.globalAlpha = .45; for (let y = 6, r = 0; y < H; y += 62, r++) for (let x = r % 2 ? 0 : 41; x < W; x += 82) g.drawImage(heart, x, y, 30, 30); g.globalAlpha = 1;
     g.fillStyle = '#FFE3E1'; g.beginPath(); g.arc(925, 330, 262, 0, 7); g.fill();
     g.save(); g.translate(1088, 500); g.rotate(.2); g.drawImage(bag, -72, -96, 144, 192); g.restore();
     await dollOn(g, { body: 'sailor', feet: 'heartie', head: 'ribbons' }, 925 - 150 * 1.62, 48, 1.62);
-    g.drawImage(logo, 40, 88, 640, 640 * logo.height / logo.width);
-    g.fillStyle = '#FFFBF2'; g.strokeStyle = '#7E4A50'; g.lineWidth = 5; g.beginPath(); g.roundRect(112, 494, 496, 66, 33); g.fill(); g.stroke(); text(g, 'Chăm bé, nấu ăn, xé túi mù!', 360, 530, 34, '#7E4A50');
-    show('share', c, 600); if (save) await out('icons/share.png', c);
+    g.drawImage(logo, 28, 20, 590 * logo.width / logo.height, 590);
+    show('share', c, 600); if (save) await out('icons/share.jpg', c, .88);
   }
   const BOX = { w: 240, h: 320, d: 120, y0: 56, y1: 90 };      // dải xé nằm từ y0 tới y1, khớp với js/unbox.js
   async function box(save) {
     await fonts(); const k = 3, { w, h, d, y0, y1 } = BOX;
     const face = (W, H, bg) => { const c = G.canvas(W * k, H * k), g = c.getContext('2d'); g.scale(k, k); g.imageSmoothingQuality = 'high'; g.fillStyle = bg; g.fillRect(0, 0, W, H); return [c, g]; };
     const edge = (g, W, H) => { g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(0, 0, W, H); };
-    const heart = await svgImg('<path d="M20 34C-2 19 3 4 12 5C17 5 20 10 20 12C20 10 23 5 28 5C37 4 42 19 20 34Z" fill="#fff" stroke="none"/>', '0 0 40 40', 80, 80), logo = await G.load('/assets/ui/logo.webp'), plush = await kit(K.plush(64, 78, 1), 128, 92);
+    const heart = await svgImg('<path d="M20 34C-2 19 3 4 12 5C17 5 20 10 20 12C20 10 23 5 28 5C37 4 42 19 20 34Z" fill="#fff" stroke="none"/>', '0 0 40 40', 80, 80), logo = await G.load('/logo/bunny-blind-bag-chu.png'), plush = await kit(K.plush(64, 78, 1), 128, 92);
     const print = (g, W, H, a) => { g.globalAlpha = a; for (let y = 4, r = 0; y < H + 20; y += 26, r++) for (let x = r % 2 ? 0 : 17; x < W + 20; x += 34) g.drawImage(heart, x - 7, y - 7, 14, 14); g.globalAlpha = 1; };
     const strip = (g, W) => { g.fillStyle = '#FFFBF2'; g.fillRect(0, y0, W, y1 - y0); g.fillStyle = '#EE848C'; g.fillRect(0, y0 + 5, W, y1 - y0 - 10); g.strokeStyle = INK; g.lineWidth = 1.6; g.setLineDash([5, 4]); for (const y of [y0, y1]) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); } g.setLineDash([]); };
     const [cf, f] = face(w, h, '#FFC4C8'); print(f, w, h, .55);

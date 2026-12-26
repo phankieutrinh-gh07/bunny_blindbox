@@ -107,7 +107,7 @@
     },
     cut(p, [x, y, w, h]) { const d = new Float32Array(w * h * 4); for (let r = 0; r < h; r++) d.set(p.d.subarray(((y + r) * p.w + x) * 4, ((y + r) * p.w + x + w) * 4), r * w * 4); return { w, h, d }; },
     async save(path, p, q = .9) {
-      const c = p.d ? G.toCanvas(p) : p, blob = await new Promise(r => c.toBlob(r, path.endsWith('png') ? 'image/png' : 'image/webp', q));
+      const c = p.d ? G.toCanvas(p) : p, blob = await new Promise(r => c.toBlob(r, path.endsWith('png') ? 'image/png' : path.endsWith('jpg') ? 'image/jpeg' : 'image/webp', q));
       const res = await fetch('/' + path, { method: 'POST', body: blob });
       if (!res.ok) throw new Error('Không ghi được ' + path);
       return blob.size;
