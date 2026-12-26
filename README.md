@@ -4,9 +4,9 @@
 
 Game nuôi thú ảo 2D chạy trên trình duyệt. HTML, CSS và JavaScript thuần, không cần build, không cần thư viện.
 
-Có 4 mini-game kiếm xu (Hứng kẹo, Bắn gà không gian, Xếp khối kẹo, Bunny giao rau), chợ và bếp để tự nấu 10 món ăn, 3 loại bệnh cần thuốc và chăm sóc, hộp mù quần áo, trang trí phòng ngủ với 4 bộ nội thất.
+Có 5 mini-game kiếm xu (Hứng kẹo, Bắn gà không gian, Xếp khối kẹo, Bunny giao rau, Tiệm nail của Bunny), chợ và bếp để tự nấu 10 món ăn, 3 loại bệnh cần thuốc và chăm sóc, hộp mù quần áo, trang trí phòng ngủ với 4 bộ nội thất.
 
-Toàn bộ hình theo kiểu 2D phẳng. Nhân vật dựng theo hình gốc chưa có tóc và quần áo (`tools/src/nhan-vat-goc.png`), có 9 kiểu tóc và 8 màu tóc đổi tự do. Có 40 món quần áo và phụ kiện, 12 món cắt từ tranh bạn vẽ, riêng áo thun thỏ (`tee.webp`) là hình bạn vẽ và chép thẳng vào. Phòng ốc, nhạc và hiệu ứng âm thanh làm riêng cho game này.
+Toàn bộ hình theo kiểu 2D phẳng. Nhân vật dựng theo hình gốc chưa có tóc và quần áo (`tools/src/nhan-vat-goc.png`), có 11 kiểu tóc và 10 màu tóc đổi tự do. Có 54 món quần áo và phụ kiện, 26 món cắt từ tranh bạn vẽ, riêng áo thun thỏ (`tee.webp`) là hình bạn vẽ và chép thẳng vào. Phòng ốc, nhạc và hiệu ứng âm thanh làm riêng cho game này.
 
 ## Chạy game
 
@@ -60,7 +60,7 @@ js/core.js          Event bus, lớp FSM, lưu/đọc save, kinh tế (không đ
 js/sounds.js        Chỗ ghi tên file nhạc và tiếng của bạn
 js/audio.js         Bộ phát nhạc, 3 bài và các tiếng có sẵn tổng hợp bằng Web Audio
 js/art-data.js      Vị trí, kích thước và danh sách ảnh (do tools/bake.js sinh ra)
-js/doll.js          Hình vector của Bunny: cơ thể, khuôn mặt, 9 kiểu tóc
+js/doll.js          Hình vector của Bunny: cơ thể, khuôn mặt, 11 kiểu tóc
 js/art.js           Ghép cơ thể, tóc và quần áo thành Bunny; hình đồ vật, icon
 js/stage.js         Scale thế giới, hạt và chữ bay, kéo-thả
 js/pet.js           State machine của Bunny, vùng chạm, ăn, tắm, ngủ
@@ -71,6 +71,7 @@ js/minigame.js      Khung chung của mini-game (điểm, tạm dừng, thưởn
 js/game-hens.js     Mini-game Bắn gà không gian
 js/game-blocks.js   Mini-game Xếp khối kẹo
 js/game-race.js     Mini-game Bunny giao rau (lái xe né chướng ngại vật)
+js/game-nail.js     Mini-game Tiệm nail của Bunny (đón khách, làm móng theo mẫu)
 js/kitchen.js       Đi chợ, công thức và màn nấu ăn
 js/care.js          Bệnh, tủ thuốc và việc chăm sóc
 js/guide.js         Hướng dẫn 4 trang trước khi vào game
@@ -153,6 +154,8 @@ Lời nằm ở `PAGES` trong `js/guide.js`. Con số, tên bệnh và tên thu�
 Tạo một file gọi `BO.mini.add({ id, name, icon, tip, about, coin, start, update })`, thêm vào `index.html`, `sw.js` và danh sách kỷ lục trong `sanitize()` của `js/core.js`. Game tự hiện trong máy chọn game.
 
 Bunny giao rau: loại chướng ngại vật nằm ở `BUMPS`, tốc độ ở `speed()`, cách xếp hàng ở `row()` trong `js/game-race.js`. Muốn đổi hình xe thì vẽ `car` trong `tools/art-src.js` theo cùng khuôn 180x120, giữ chỗ ngồi và tâm bánh xe như ghi chú ở đó.
+
+Tiệm nail: đầu file `js/game-nail.js` có sẵn các bảng để chỉnh. `SHIFT` là số khách mỗi ca, `PAY` là điểm thưởng, `PATIENCE` là thời gian khách chờ, `POLISH` là màu sơn, `SHAPES` là dáng móng, `PATTERNS` là hoạ tiết, `STICKERS` là hạt đính, `CLIENTS` là khách. Hình khách và dụng cụ nằm trong `tools/art-nail.js`.
 
 ## Các lớp hình
 

@@ -167,9 +167,9 @@ button.prop{pointer-events:auto}button.prop:active{transform:scale(.98)}
 .cats svg{height:100%;margin:0 auto}
 .cats .on{background:#F6BDB8;color:#fff}
 #swatches{display:flex;gap:4px;flex:none;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
-#swatches button{flex:none;width:44px;height:44px;padding:5px;border-radius:50%}
-#swatches button::before{content:"";display:block;box-sizing:border-box;height:100%;border-radius:50%;background:var(--c);border:3px solid var(--e)}
-#swatches .on{outline:3px solid var(--coral);outline-offset:-3px}
+#swatches button{flex:1 1 0;min-width:0;max-width:44px;height:44px;padding:0;display:grid;place-items:center}
+#swatches button::before{content:"";box-sizing:border-box;width:min(34px,100% - 8px);aspect-ratio:1;border-radius:50%;background:var(--c);border:3px solid var(--e)}
+#swatches .on::before{outline:3px solid var(--coral);outline-offset:1px}
 .grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start;overflow-y:scroll;overscroll-behavior:contain;padding:2px 12px 6px 0}
 .grid::-webkit-scrollbar{width:14px}.grid::-webkit-scrollbar-track{background:var(--sand);border-radius:7px;border:4px solid var(--paper)}.grid::-webkit-scrollbar-thumb{background:var(--pink);border-radius:7px;min-height:48px}
 .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 6px 7px;border:4px solid transparent;border-radius:20px;background:var(--cream);font-size:14px;line-height:1.15;touch-action:pan-y}
@@ -282,6 +282,15 @@ dialog>.head{display:flex;align-items:center;justify-content:space-between;margi
 #mini[data-game=hens]{background:radial-gradient(110% 40% at 50% 112%,#F4C5CF 0 60%,transparent 60.3%),#DAD3F1}
 #mini[data-game=blocks]{background:var(--hearts) 0 0/116px,#FFE3DE}
 #mini[data-game=race]{background:#D9ECF6}
+#mini[data-game=nail]{background:var(--hearts) 0 0/116px,#FFEFE9}#mini[data-game=nail] .miniTip{top:auto;bottom:calc(174px + env(safe-area-inset-bottom,0px))}
+#nailBar{display:none}#mini[data-game=nail] #nailBar{position:absolute;z-index:2;left:0;right:0;bottom:0;display:grid;gap:7px;padding:8px 10px calc(9px + env(safe-area-inset-bottom,0px));border-top:var(--line);background:var(--paper)}
+#nailHint{text-align:center;font-size:15px;line-height:1.2;min-height:18px;color:var(--soft)}
+.nailTools{display:flex;justify-content:center;gap:6px}.nailTools [data-step]{flex:1 1 0;min-width:0;max-width:84px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:3px solid transparent;border-radius:16px;background:var(--cream);font-size:14px;line-height:1;font-weight:700}
+.nailTools :is(img,svg){width:28px;height:28px;object-fit:contain}.nailTools [data-step].on{border-color:var(--coral);background:#FFE3DF}.nailTools [data-step]:disabled{opacity:.42;cursor:default}.nailTools .btn{flex:none;min-width:84px;padding:6px 12px;border-radius:18px}.nailTools .go{animation:nailgo .7s infinite alternate ease-in-out}
+.nailPick{display:flex;justify-content:center;align-items:center;gap:4px;height:56px;color:var(--soft)}.nailPick button{flex:1 1 0;min-width:0;max-width:68px;height:56px;padding:4px 2px;border:3px solid transparent;border-radius:16px}.nailPick :is(img,svg){display:block;width:100%;height:100%;object-fit:contain}.nailPick .on{border-color:var(--coral);background:#FFE3DF}.nailPick.ask button{animation:nailask .32s 3 alternate}
+@keyframes nailgo{to{transform:scale(1.07)}}@keyframes nailask{to{transform:translateY(-5px)}}
+@media(min-aspect-ratio:21/20){#mini[data-game=nail] #nailBar{grid-template-columns:auto minmax(0,1fr);column-gap:16px}#nailHint{grid-column:1/3}.nailTools [data-step]{width:58px;flex:none}#mini[data-game=nail] .miniTip{bottom:calc(120px + env(safe-area-inset-bottom,0px))}}
+@media(max-height:480px){.nailTools [data-step],.nailPick,.nailPick button{height:46px}.nailTools [data-step]{font-size:12px}.nailTools :is(img,svg){width:22px;height:22px}#mini[data-game=nail] #nailBar{gap:4px;padding-block:5px}#nailHint{font-size:14px}}
 #miniCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .miniTop{position:absolute;z-index:1;top:calc(10px + env(safe-area-inset-top,0px));left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:18px;line-height:1;white-space:nowrap;pointer-events:none}.miniTop b{font-size:25px}.miniTop button{pointer-events:auto}
 .miniBtns{display:flex;gap:8px;align-items:center}.wide{margin-left:10px}.lives{display:inline-flex;gap:2px;vertical-align:-3px;margin-right:4px}.lives img{width:22px;height:22px}
@@ -321,7 +330,7 @@ dialog>.head{display:flex;align-items:center;justify-content:space-between;margi
   .quests li{flex-wrap:wrap}.quests li>div{flex-basis:100%}.quests .btn{margin-left:auto}
   dialog{padding-inline:14px}.cards.album{grid-template-columns:repeat(3,1fr);gap:8px}.card .pic img{width:86px}
 }
-@media(max-width:380px){#hud{padding-inline:10px}.purse b{padding-left:3px}.wallet{gap:4px}.gauge{padding-right:4px}#swatches button{width:40px;height:40px}}
+@media(max-width:380px){#hud{padding-inline:10px}.purse b{padding-left:3px}.wallet{gap:4px}.gauge{padding-right:4px}#swatches button{height:40px}}
 /* Điện thoại xoay ngang: thu gọn để chừa chỗ cho nhân vật */
 @media(max-height:480px) and (orientation:landscape){
   #hud{padding-top:6px;gap:4px 10px;flex-wrap:nowrap}#gauges{order:0;width:auto;gap:6px}.exp{display:none}.level strong,.round{width:40px;height:40px}
@@ -329,7 +338,7 @@ dialog>.head{display:flex;align-items:center;justify-content:space-between;margi
   #tabs button{height:36px;padding:1px}#tabs .on{height:41px}#tabs img{width:30px;height:30px}#tabs span{display:none}#roomHint{display:none}
   .panel{padding-block:5px}.item{min-height:50px;width:auto;padding:2px 12px;flex-direction:row;gap:6px;font-size:13px}.item .pic{margin:0;height:34px}.item .pic>*{height:34px;width:38px}.item em{display:none}
   #toast{top:64px}
-  .studio #dock{margin-top:22px}#doneBtn{width:36px;height:36px;padding:4px;margin-bottom:5px}#closet{gap:6px}.cats button{height:36px;padding:3px}#swatches button{width:36px;height:36px}
+  .studio #dock{margin-top:22px}#doneBtn{width:36px;height:36px;padding:4px;margin-bottom:5px}#closet{gap:6px}.cats button{height:36px;padding:3px}#swatches button{height:36px}
   #decor{gap:6px}#dcats{gap:4px}#dcats button{height:36px}#dgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#dgrid .pic{height:52px}#dgrid .tile{padding:5px 3px 4px;font-size:12px;border-radius:14px}#dbar{min-height:44px}#dbar .btn{min-height:40px;padding:5px 12px}
   .corner{top:24px;width:58px;padding:3px;font-size:12px}.corner img{width:28px;height:28px}.arrow{width:44px;height:56px}.tile .pic{height:62px}
   #pad button{width:56px;height:52px}.miniTip{top:58px}

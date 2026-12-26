@@ -79,13 +79,14 @@
       return feather ? G.blur(o, w, h, feather, 1) : o;
     },
     /* Tách nền trắng: loang từ mép vào, dừng ở nét viền. gap = vá viền đứt quãng rộng tới ~2*gap điểm */
-    matte(p, { limit = null, T = .88, gap = 0, erode = 2, keep = 400 } = {}) {
+    matte(p, { limit = null, T = .88, gap = 0, erode = 2, keep = 400, dark = false, holes = [] } = {}) {
       const { w, h, d } = p, n = w * h; let wall = new Float32Array(n);
-      for (let i = 0; i < n; i++) wall[i] = lum(d, i * 4) < T ? 1 : 0;
+      for (let i = 0; i < n; i++) wall[i] = (dark ? lum(d, i * 4) > T : lum(d, i * 4) < T) ? 1 : 0;      // dark = tranh nền đen
       const core = wall; if (gap) wall = G.morph(wall, w, h, gap, true);
       const out = new Uint8Array(n), q = new Int32Array(n * 2); let a = 0, b = 0;
       const put = i => { if (!out[i]) { out[i] = 1; q[b++] = i; } };
       for (let i = 0; i < n; i++) { const x = i % w, y = i / w | 0; if ((limit && limit[i] < .5) || !x || !y || x === w - 1 || y === h - 1) put(i); }
+      for (const [x, y] of holes) put(Math.round(y) * w + Math.round(x));      // lỗ nằm lọt trong hình, loang từ mép không tới
       while (a < b) { const i = q[a++], x = i % w; if (x + 1 < w && !wall[i + 1]) put(i + 1); if (x && !wall[i - 1]) put(i - 1); if (i + w < n && !wall[i + w]) put(i + w); if (i >= w && !wall[i - w]) put(i - w); }
       let m = new Float32Array(n);
       if (gap) { const o = Float32Array.from(out), g2 = G.morph(o, w, h, gap, true); for (let i = 0; i < n; i++) m[i] = g2[i] && !(core[i] && !out[i]) ? 0 : 1; if (limit) for (let i = 0; i < n; i++) if (limit[i] < .5) m[i] = 0; }

@@ -33,6 +33,7 @@ BO.SOUND = {
     // hens:     'nhac-ban-ga.mp3',
     // blocks:   'nhac-xep-khoi.mp3',
     // race:     'nhac-giao-rau.mp3',
+    // nail:     'nhac-tiem-nail.mp3',
   },
 
   /* TIẾNG ĐỘNG: thay từng tiếng một, tiếng nào không ghi thì giữ tiếng có sẵn.
@@ -46,7 +47,7 @@ BO.SOUND = {
      Nấu ăn      sizzle bếp sôi
      Bị ốm       sneeze hắt xì          cough ho                 rumble bụng kêu
      Mini-game   pew bắn cà rốt         cluck trúng gà           ouch bị trúng trứng   tick xoay khối, đổi làn    thump khối rơi
-                 honk giao rau xong
+                 honk giao rau xong         bell khách vào tiệm nail
      Hộp mù      rip xé hộp giấy        foil xé túi              lid bật nắp           rare ra đồ hiếm, khỏi bệnh
      Đồ chơi     drum trống */
   sfx: {

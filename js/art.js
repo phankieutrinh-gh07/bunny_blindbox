@@ -8,7 +8,7 @@
   const src = BO.src = p => BO.INLINE?.[p] || p;      // bản một file nhúng ảnh sẵn trong BO.INLINE
   const cloth = id => src(`assets/wear/${id}.webp`), prop = id => src(`assets/art/${id}.webp`);
   const wear = id => id && F[id] ? `<image href="${cloth(id)}" x="${F[id][0]}" y="${F[id][1]}" width="${F[id][2]}" height="${F[id][3]}"/>` : '';
-  const isCap = id => !!BO.OUTFITS.find(o => o.id === id)?.cap;
+  const isCap = id => BO.OUTFITS.find(o => o.id === id)?.cap || false;
 
   /* s cần worn, hair, hairColor (chính là BO.state) */
   BO.petSVG = s => {

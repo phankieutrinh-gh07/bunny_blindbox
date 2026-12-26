@@ -80,6 +80,7 @@
     pew:     t => tone(900, t, 0.09, { to: 380, type: 'triangle', g: 0.07 }),
     cluck:   t => { tone(620, t, 0.06, { to: 900, type: 'triangle', g: 0.2 }); tone(760, t + 0.07, 0.12, { to: 420, type: 'triangle', g: 0.2 }); },
     honk:    t => { for (const d of [0, 0.17]) { tone(466, t + d, 0.12, { type: 'square', g: 0.05 }); tone(587, t + d, 0.12, { type: 'square', g: 0.04 }); } },
+    bell:    t => { tone(1319, t, 0.3, { g: 0.12 }); tone(1047, t + 0.16, 0.5, { g: 0.12 }); },
     ouch:    t => tone(500, t, 0.25, { to: 150, type: 'sawtooth', g: 0.08 }),
   };
 

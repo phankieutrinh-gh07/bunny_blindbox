@@ -50,6 +50,17 @@
       back: fill(sym('M150 40C70 40 34 90 34 150C20 168 36 186 25 204C15 224 33 236 24 254C20 274 42 284 60 275C72 290 96 287 104 272L150 272'), 's') + two(strand('M42 210Q34 232 46 262') + strand('M62 220Q54 246 72 272')),
       front: fill(sym('M150 21C98 21 56 42 42 82C29 104 41 122 31 142C21 163 40 177 30 198C27 216 43 226 58 218C76 216 77 201 86 193C79 176 94 162 89 144C113 134 138 112 150 74'), 'h') + two(strand('M138 34Q94 50 74 100') + strand('M144 58Q118 84 90 104Q78 118 82 138') + strand('M60 104Q48 122 54 142Q60 162 48 182Q44 198 54 208') + strand('M74 138Q68 156 74 172Q78 186 70 200')) + strand('M150 24Q147 46 150 72'),
     },
+    /* Tóc trong tranh gấu tím: dài bồng, mái ngố, hở tai, hai lọn uốn trước tai */
+    hime: {
+      back: fill(sym('M150 21C98 21 56 42 41 82C31 108 28 130 27 152C26 172 26 184 21 200C13 214 10 228 18 242C25 256 20 268 15 282C12 299 25 309 37 303Q31 297 32 289Q39 304 52 304Q60 304 66 301Q56 297 53 288Q63 301 80 304Q97 305 106 296L150 296'), 'h') + two(strand('M53 196Q45 214 54 236Q60 256 49 274') + strand('M88 212Q82 236 90 262')),
+      front: `<path d="${sym('M150 21C98 21 56 42 41 82C31 108 28 130 27 152Q40 144 50 146C52 160 63 160 62 176C61 186 58 197 72 203C66 196 67 190 71 184C79 172 66 164 67 151C79 138 88 126 96 108C94 118 91 126 97 129Q109 131 121 129Q134 131 150 130')}" fill="var(--h)" stroke="none"/>` + two('<path d="M150 21C98 21 56 42 41 82C31 108 28 130 27 152M64 124Q51 133 50 146C52 160 63 160 62 176C61 186 58 197 72 203C66 196 67 190 71 184C79 172 66 164 67 151C79 138 88 126 96 108C94 118 91 126 97 129Q109 131 121 129M138 84C126 95 119 110 121 124Q123 131 131 130Q140 130.500 150 130"/>' + strand('M90 58Q64 76 56 112')) + strand('M139 38Q146 33 150 39Q154 33 161 38'),
+    },
+    /* Tóc trong tranh thỏ hồng: bob phồng che tai, hai bím bong bóng chĩa ngang */
+    bubble: { wide: true,
+      back: fill(sym('M150 44C70 44 40 90 40 140C38 170 44 194 60 200Q100 214 150 212'), 's'),
+      tail: fill('M8 160C-4 154 -19 145 -24 150C-32 159 -27 178 -14 183C-5 181 4 174 10 167Z', 'h') + strand('M-22 152Q-9 165 -13 181') + fill('M22 143C7 137 -6 147 -4 160C-2 173 14 177 24 168Z', 'h') + strand('M6 152Q0 160 8 167') + fill('M44 132C27 126 13 137 15 152C17 167 34 171 46 160Z', 'h') + strand('M27 142Q20 151 29 160') + tie(43, 146, -12),
+      front: fill(sym('M150 24Q143 20 134 20C92 22 56 46 44 86C38 108 41 122 43 133C39 148 33 160 34 176C34 189 43 193 55 190Q61 197 72 196Q80 195 83 190C74 180 72 164 79 149Q99 142 112 124Q109 134 116 135Q119 139 125 136Q138 138 150 137'), 'h') + two('<path d="M129 98C116 104 110 114 112 126"/>' + strand('M54 138Q46 146 44 158') + strand('M58 174Q53 183 57 191') + strand('M92 52Q66 70 58 104')),
+    },
     /* Hai đuôi tóc cột cao */
     twin: { tail: fill('M70 62C42 34 4 52 -6 98C-14 142 -8 192 12 236C17 226 20 216 22 206C26 220 33 231 43 238C41 196 44 152 58 118C66 98 70 80 70 62Z', 'h') + strand('M56 72Q14 88 10 160') + strand('M60 86Q30 120 26 196'), front: TIED + two(knot(63, 72, .62, -32)) },
     space: { top: two(fill('M84 60C56 62 42 40 52 20C62 0 92 -4 104 14C114 32 106 56 84 60Z', 'h') + strand('M66 40Q62 20 80 17Q94 18 91 32Q86 42 77 36')), front: TIED },
@@ -104,8 +115,8 @@
     LINE, skull, eyes, mouth, body, FACE, vars,
     has: id => id in HAIR,
     back: id => wrapHair(get(id).back),
-    /* cap = mũ trùm kín đầu thì giấu búi trên đỉnh */
-    tails(id, cap) { const h = get(id); return `<g class="braid left">${wrapHair(h.tail)}</g><g class="braid right">${h.tailR ? cap ? '' : wrapHair(h.tailR) : h.tail ? wrapHair(mir(h.tail)) : ''}</g>${cap ? '' : wrapHair(h.top)}`; },
+    /* cap = mũ trùm kín đầu thì giấu búi trên đỉnh, cap 2 = mũ trùm cả hai bên thì giấu luôn bím chĩa ngang */
+    tails(id, cap) { const h = get(id); if (h.wide && cap === 2) return ''; return `<g class="braid left">${wrapHair(h.tail)}</g><g class="braid right">${h.tailR ? cap ? '' : wrapHair(h.tailR) : h.tail ? wrapHair(mir(h.tail)) : ''}</g>${cap ? '' : wrapHair(h.top)}`; },
     front: id => wrapHair(get(id).front),
     svg: (body, box, attr = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" fill="none" stroke="${LINE}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" ${attr}>${body}</svg>`,
     /* Đầu đội tóc, dùng làm hình chọn kiểu tóc */

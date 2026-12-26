@@ -69,7 +69,7 @@
         return `<li class="${got ? 'got' : ''}"><div><strong>${q.name}</strong><span class="bar"><i style="width:${d / q.goal * 100}%"></i></span><small>${d}/${q.goal}</small></div>
           <span class="rew">${reward(q)}</span><button class="btn" data-claim="${q.id}" ${ok && !got ? '' : 'disabled'}>${got ? 'Đã nhận' : 'Nhận'}</button></li>`;
       }).join('')}</ul><p class="note">Nhiệm vụ làm mới mỗi ngày.</p>` : `
-      <div class="deal"><span class="pic">${A('hen')}</span><span class="grow"><strong>Chơi mini-game</strong><small>Hứng kẹo, bắn gà, xếp khối</small></span><button class="btn" id="goMini">Chọn game</button></div>
+      <div class="deal"><span class="pic">${A('hen')}</span><span class="grow"><strong>Chơi mini-game</strong><small>Tiệm nail, hứng kẹo, bắn gà, giao rau</small></span><button class="btn" id="goMini">Chọn game</button></div>
       <div class="deal"><span class="pic">${A('sack')}</span><span class="grow"><strong>Hộp mù quần áo</strong><small>Quần áo, giày dép, phụ kiện</small></span><button class="btn" id="goBag">Mở hộp</button></div>
       <div class="deal"><span class="rew">${A('gem')}${x.gem}</span><span>đổi lấy</span><span class="rew">${A('coin')}${x.coin}</span><button class="btn" id="swap" ${s.gem < x.gem ? 'disabled' : ''}>Đổi</button></div>
       <p class="note">Xu và đá quý chỉ kiếm trong game, không dùng tiền thật.</p>`;

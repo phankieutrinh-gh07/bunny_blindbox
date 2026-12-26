@@ -12,8 +12,8 @@
   /* ---------- Trang phục ----------
      Tranh 2 (hồng) và tranh 1 (tím) của người chơi: cắt món đồ ra, giữ nguyên màu phẳng. */
   const Z = 4;
-  let T2, T1;
-  const sources = async () => { T2 ??= await G.load('/tools/src/tranh-tim-2.jpg'); T1 ??= await G.load('/tools/src/tranh-tim-1.jpg'); };
+  let T2, T1, T3, T4;
+  const sources = async () => { T2 ??= await G.load('/tools/src/tranh-tim-2.jpg'); T1 ??= await G.load('/tools/src/tranh-tim-1.jpg'); T3 ??= await G.load('/tools/src/tranh-gau-tim.png'); T4 ??= await G.load('/tools/src/tranh-tho-hong.jpg'); };
   const F = { x: -20, y: -50, w: 340, h: 400 };          // vùng vẽ rộng hơn khung để chứa mũ và bóng bay
   const frame = () => { const c = G.canvas(F.w * U, F.h * U), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.setTransform(U, 0, 0, U, -F.x * U, -F.y * U); return [c, g]; };
   /* [tranh, vùng cắt [x,y,w,h], điểm neo trong tranh, điểm neo trong khung, tỉ lệ [ngang, dọc], tuỳ chọn] */
@@ -30,21 +30,38 @@
     asters:  [[1, [339, 232, 198, 168], [437.5, 237], [150, 203], [.82, .74], { limit: [[362, 232], [537, 232], [537, 400], [339, 400], [339, 262], [362, 250]] }]],
     lopblue: [[1, [62, 384, 108, 158], [140, 457], [86, 52], [.8, .8], { gap: 10 }], [1, [211, 384, 108, 158], [240, 457], [214, 52], [.8, .8], { gap: 10 }]],
     loppink: [[1, [328, 398, 94, 146], [390, 455], [92, 50], [.85, .85], { gap: 10 }], [1, [442, 398, 94, 146], [472, 455], [208, 50], [.85, .85], { gap: 10 }]],
+    /* Tranh 3 (gấu tím) và tranh 4 (thỏ hồng, nền đen) */
+    violet:    [[3, [392, 44, 282, 206], [532.5, 51], [150, 204], [.68, .6], { limit: [[392, 44], [674, 44], [674, 250], [405, 250], [405, 152], [392, 150]] }]],
+    bowviolet: [[3, [428, 262, 116, 92], [488, 305], [70, 62], [.52, .52]], [3, [558, 262, 116, 92], [617, 305], [230, 62], [.52, .52]]],
+    rosetee:   [[3, [420, 356, 259.5, 122], [552, 364], [150, 205], [.7, .72]]],
+    bearpina:  [[3, [32, 514, 232, 154], [147, 522], [150, 206], [.66, .68]]],
+    bearband:  [[3, [310, 490, 330, 194], [476.5, 512], [150, 24], [.76, .7], { mirror: 476.5, limit: [[310, 490], [640, 490], [640, 684], [572, 684], [540, 600], [410, 600], [390, 684], [310, 684]] }]],
+    bearshoe:  [[3, [398, 607, 155, 66], [475.5, 668], [150, 333], [.74, .74]]],
+    bunblouse: [[4, [438, 38, 270, 118], [571, 44], [150, 204], [.71, .72]]],
+    bloomer:   [[4, [522, 176, 160, 74], [602, 181], [150, 244], [.82, 1]]],
+    lacedress: [[4, [430, 268, 276, 158], [566, 273], [150, 204], [.72, .76]]],
+    bowpink:   [[4, [34, 298, 80, 76], [75, 336], [66, 64], [.8, .8]], [4, [38, 404, 82, 78], [79, 443], [234, 64], [.8, .8]]],
+    bunshoe:   [[4, [66, 516, 154, 64], [143, 573], [150, 333], [.72, .74]]],
+    frillshoe: [[4, [42, 596, 160, 68], [122, 659], [150, 333], [.7, .74], { holes: [[121.5, 624]] }]],
+    bunmule:   [[4, [22, 674, 100, 116], [88, 760], [128, 322], [.5, .5], { holes: [[56, 716]] }], [4, [122, 674, 100, 116], [156, 760], [172, 322], [.5, .5], { holes: [[186, 716]] }]],
+    bunhood:   [[4, [224, 432, 494, 383], [471, 437], [150, 9], [.63, .7], { holes: [[470, 630]], limit: [[352, 432], [718, 432], [718, 815], [224, 815], [224, 476], [300, 474], [330, 471.4], [352, 470]] }]],
   };
   /* Tranh gốc nét nhạt: kéo nét viền (tối, ít màu) về đúng màu viền của game, các mảng còn lại tươi lên một chút */
   const LINE = INK.match(/\w\w/g).map(h => parseInt(h, 16) / 255);
-  const tone = p => {
-    const { d } = p;
+  const tone = (p, src) => {
+    const { d } = p, own = src > 2;      // tranh 3 và 4 nét đã rõ: giữ nguyên màu viền, chỉ tươi lên chút
     for (let i = 0; i < d.length; i += 4) {
-      const hi = Math.max(d[i], d[i + 1], d[i + 2]), lo = Math.min(d[i], d[i + 1], d[i + 2]), L = .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2], k = (1 - G.smooth(.6, .82, L)) * (1 - G.smooth(.2, .3, (hi - lo) / (hi || 1)));
-      for (let c = 0; c < 3; c++) { const v = L + (d[i + c] - L) * 1.35; d[i + c] = v + (LINE[c] - v) * k * .85; }
+      const hi = Math.max(d[i], d[i + 1], d[i + 2]), lo = Math.min(d[i], d[i + 1], d[i + 2]), L = .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2], k = (1 - G.smooth(.6, .82, L)) * (1 - G.smooth(.2, .3, (hi - lo) / (hi || 1))) * (own ? 0 : 1);
+      for (let c = 0; c < 3; c++) { const v = L + (d[i + c] - L) * (own ? 1.15 : 1.35); d[i + c] = v + (LINE[c] - v) * k * .85; }
     }
     return p;
   };
   const cutPiece = ([src, [x, y, w, h], , , , opt = {}]) => {
-    const p = G.kuwahara(G.crop(src === 2 ? T2 : T1, x, y, w, h, Z), 4);
+    const p = G.kuwahara(G.crop([, T1, T2, T3, T4][src], x, y, w, h, Z), src > 2 ? 3 : 4), at = ([a, b]) => [(a - x) * Z, (b - y) * Z];
     const limit = opt.limit && G.poly(p.w, p.h, opt.limit.map(([a, b]) => [a - x, b - y]), Z, 0);
-    return G.toCanvas(tone(G.matte(p, { limit, T: src === 2 ? .885 : .87, gap: opt.gap || 0, keep: 900 })));
+    const c = G.toCanvas(tone(G.matte(p, { limit, T: [, .87, .885, .87, .42][src], dark: src === 4, holes: (opt.holes || []).map(at), gap: opt.gap || 0, erode: src === 4 ? 3 : 2, keep: 900 }), src));
+    if (opt.mirror) { const m = G.canvas(c.width, c.height), g = m.getContext('2d'), ax = (opt.mirror - x) * Z; g.drawImage(c, 0, 0, ax + 6, c.height, 0, 0, ax + 6, c.height); g.translate(ax * 2, 0); g.scale(-1, 1); g.drawImage(c, 0, 0, ax + 6, c.height, 0, 0, ax + 6, c.height); return m; }      // món đối xứng: lấy nửa trái rồi soi gương
+    return c;
   };
   /* Đồ vẽ vector: mỗi chỗ mặc một phép biến đổi [sx, sy, tâm x, tâm y, dời x, dời y] cho khớp dáng */
   const MOVE = { top: [1.08, 1, 150, 205, -1, 0], body: [1.08, 1, 150, 205, -1, 0], feet: [1, 1, 150, 332, -3.4, -3], head: [1.22, 1.1, 150, 36, 0, -10], face: [1, 1, 150, 160, 0, 0], hand: [1, 1, 150, 260, 0, 0] };
@@ -76,7 +93,7 @@
   }
   /* Hình icon cho đồ cài tóc theo cặp: cắt bỏ khoảng trống ở giữa, đặt hai chiếc cạnh nhau */
   async function pairs(save) {
-    for (const id of ['puffs', 'ribbons', 'loppink', 'lopblue']) {
+    for (const id of ['puffs', 'ribbons', 'loppink', 'lopblue', 'bowviolet', 'bowpink']) {
       const i = await G.load(`/assets/wear/${id}.webp`), W = i.width, H = i.height, t = G.canvas(W, H).getContext('2d'); t.drawImage(i, 0, 0);
       const d = t.getImageData(0, 0, W, H).data, has = x => { for (let y = 0; y < H; y++) if (d[(y * W + x) * 4 + 3] > 24) return true; return false; };
       let l = 0, r = W; for (let x = 0; x < W / 2; x++) if (has(x)) l = x + 1; for (let x = W - 1; x >= W / 2; x--) if (has(x)) r = x;

@@ -72,6 +72,7 @@
         ['rug', { l: [640, 556, 470], p: [380, 884, 440] }],
       ],
       tray: () => [
+        { id: 'nail', name: 'Tiệm nail', tap: () => BO.game.startMini('nail') },
         { id: 'candy', name: 'Hứng kẹo', tap: () => BO.game.startMini('candy') },
         { id: 'hen', name: 'Bắn gà', tap: () => BO.game.startMini('hens') },
         { id: 'blocks', name: 'Xếp khối', tap: () => BO.game.startMini('blocks') },
