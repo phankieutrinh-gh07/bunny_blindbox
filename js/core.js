@@ -60,10 +60,12 @@
     furni: [],                        // nội thất đã mua, ghi dạng phòng.chỗ.bộ
     decor: Object.fromEntries(Object.entries(BO.DECOR).map(([r, slots]) => [r, Object.fromEntries(Object.keys(slots).map(k => [k, 'bunny']))])),
     risk: 0, sick: null,              // nguy cơ bệnh, và { type, done, rest } khi đang ốm
-    settings: { bgm: true, sfx: true, track: 0, songs: BO.audio.songs },
+    settings: { bgm: true, sfx: true, bgmVol: 100, sfxVol: 100, track: 0, songs: BO.audio.songs },
     guided: false,                    // đã xem hướng dẫn chưa
     quests: { date: today(), done: {}, claimed: {} },
     bests: {},                        // kỷ lục từng mini-game
+    notes: [], seen: 0,               // tin trong hộp thông báo và lúc đọc gần nhất
+    news: BO.NEWS?.[0]?.title || '',  // bản cập nhật đã đọc, người mới chơi coi như đọc rồi
     lastSeen: Date.now(),
   });
 
@@ -105,7 +107,11 @@
     if (typeof raw.settings?.bgm === 'boolean') s.settings.bgm = raw.settings.bgm;
     if (typeof raw.settings?.sfx === 'boolean') s.settings.sfx = raw.settings.sfx;
     if ((raw.settings?.songs ?? '') === BO.audio.songs) s.settings.track = Math.floor(num(raw.settings?.track, 0, 0, BO.audio.tracks.length - 1));      // vừa thêm nhạc trong js/sounds.js thì phát lại từ bài đầu
+    for (const k of ['bgmVol', 'sfxVol']) s.settings[k] = num(raw.settings?.[k], 100, 0, 100);
     s.guided = raw.guided === true;
+    if (Array.isArray(raw.notes)) s.notes = raw.notes.filter(n => n && typeof n.k === 'string' && ['string', 'number'].includes(typeof n.v) && Number.isFinite(n.at)).slice(0, 20).map(({ k, v, at }) => ({ k, v, at }));
+    s.seen = num(raw.seen, 0, 0, Date.now());
+    s.news = typeof raw.news === 'string' ? raw.news : '';
     if (raw.quests?.date === today()) {
       for (const q of BO.QUESTS) {
         s.quests.done[q.id] = num(raw.quests.done?.[q.id], 0, 0, q.goal);

@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $utf8 = New-Object Text.UTF8Encoding $false
 function Read-Text($p) { [IO.File]::ReadAllText((Join-Path $root $p)) }
-$mime = @{ '.mp3' = 'audio/mpeg'; '.m4a' = 'audio/mp4'; '.wav' = 'audio/wav'; '.ogg' = 'audio/ogg'; '.webp' = 'image/webp'; '.png' = 'image/png'; '.woff2' = 'font/woff2' }
+$mime = @{ '.mp3' = 'audio/mpeg'; '.m4a' = 'audio/mp4'; '.wav' = 'audio/wav'; '.ogg' = 'audio/ogg'; '.webp' = 'image/webp'; '.svg' = 'image/svg+xml'; '.png' = 'image/png'; '.woff2' = 'font/woff2' }
 function Get-Data($p) { 'data:' + $mime[[IO.Path]::GetExtension($p)] + ';base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $root $p))) }
 
 $html = Read-Text 'index.html'

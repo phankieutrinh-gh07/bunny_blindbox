@@ -58,6 +58,7 @@ css/style.css       Bảng màu, bố cục, animation của rig, đáp ứng m�
 js/config.js        Số liệu cân bằng: chỉ số, nguyên liệu, món ăn, bệnh, thuốc, trang phục, nhiệm vụ, vùng chạm
 js/core.js          Event bus, lớp FSM, lưu/đọc save, kinh tế (không đụng DOM)
 js/sounds.js        Chỗ ghi tên file nhạc và tiếng của bạn
+js/news.js          Tin cập nhật game, sửa mỗi lần ra bản mới
 js/audio.js         Bộ phát nhạc, 3 bài và các tiếng có sẵn tổng hợp bằng Web Audio
 js/art-data.js      Vị trí, kích thước và danh sách ảnh (do tools/bake.js sinh ra)
 js/doll.js          Hình vector của Bunny: cơ thể, khuôn mặt, 11 kiểu tóc
@@ -75,11 +76,12 @@ js/game-nail.js     Mini-game Tiệm nail của Bunny (đón khách, làm móng 
 js/kitchen.js       Đi chợ, công thức và màn nấu ăn
 js/care.js          Bệnh, tủ thuốc và việc chăm sóc
 js/guide.js         Hướng dẫn 4 trang trước khi vào game
-js/ui.js            HUD, Cài đặt, nhiệm vụ, kiếm xu
+js/notice.js        Chuông và bảng Thông báo: thanh trạng thái của Bunny, tin mới, cập nhật
+js/ui.js            HUD, khung mây có ruy băng, Cài đặt, nhiệm vụ, kiếm xu
 js/unbox.js         Màn khui hộp: xé dải giấy, bật nắp, xé túi
 css/unbox.css       Hộp giấy và màn khui hộp
 js/gacha.js         Hộp mù: chọn hộp, bộ sưu tập, tỉ lệ
-assets/             Ảnh .webp: wear (quần áo), art (đồ vật, icon), box, ui. Nhạc của bạn: sound
+assets/             Ảnh .webp: wear (quần áo), art (đồ vật, icon), box, ui. gui là khung mây, nút tai thỏ, mái hiên (.svg). Nhạc của bạn: sound
 tools/              Xưởng xuất hình và script gói một file, game không cần tới khi chạy
 js/main.js          State machine cấp game và vòng lặp chính
 js/pwa.js           Đăng ký service worker, nút Cài lên máy
@@ -144,6 +146,16 @@ Hiện có phòng ngủ: 7 chỗ đổi được (tường và sàn, giường, 
 3. Tải lại trang. Muốn có bản một file thì chạy lại `tools\dong-goi.ps1`, nhạc được nhúng luôn vào trong.
 
 Thiếu file hoặc ghi sai tên thì game báo trên màn hình và phát nhạc có sẵn.
+
+## Thông báo và tin cập nhật
+
+- **Ra bản mới**: mở `js/news.js`, chép một khối `{ ... }` lên đầu danh sách, sửa ngày, tên bản và các dòng nội dung. Người đang chơi sẽ thấy chuông có số đỏ, bảng **Cập nhật** tự mở một lần. Mỗi bản phải có tên khác nhau.
+- **Tin về Bunny**: lời, icon và nút của từng loại tin nằm ở `KIND` trong `js/notice.js`. Mức báo chỉ số thấp là `lowStat` trong `js/config.js`.
+- Thông báo chỉ hiện khi đang mở game, chưa có thông báo đẩy về điện thoại.
+
+## Khung và nút giao diện
+
+Hình khung nằm ở `assets/gui/`, là file SVG nên phóng to không vỡ. Muốn thay thì vẽ đè cùng tên và cùng khuôn: `cloud.svg` (bảng) cắt viền 40 40 44 40, `pill.svg` (nhãn) cắt viền 21 21 24 21, phần giữa tự kéo dài. Màu giao diện nằm ở `:root` đầu file `css/style.css`. Icon trên nút vẽ trong `tools/art-gui.js`.
 
 ## Hướng dẫn trong game
 

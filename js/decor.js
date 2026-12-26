@@ -81,7 +81,7 @@
   grid.onclick = act(b => choose(b.dataset.id));
   bar.onclick = act(b => ({ buy, drop() { trial = {}; sfx('click'); redraw(); }, earn: () => BO.game.startMini() })[b.dataset.do]());      // chơi xong quay lại vẫn còn món đang thử
   BO.on('wallet', () => { if (active) drawBar(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && active && $('settings').hidden && !BO.ui.busy() && BO.game.fsm.is('play')) BO.decor.close(); }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && active && !BO.ui.busy() && BO.game.fsm.is('play')) BO.decor.close(); }, true);
 
   BO.decor = {
     get active() { return active; },

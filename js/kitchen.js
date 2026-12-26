@@ -25,17 +25,17 @@
   };
   function show(which = tab, focus) {
     tab = which;
-    const sheet = document.getElementById('sheet'), y = sheet.scrollTop;
+    const sheet = document.getElementById('sheetBody'), y = sheet.scrollTop;
     const seg = `<div class="seg" role="group" aria-label="Chọn mục">${[['cook', 'Nấu ăn'], ['market', 'Đi chợ']].map(([id, name]) => `<button type="button" data-ktab="${id}" aria-pressed="${tab === id}">${name}</button>`).join('')}</div>`;
     const poor = msg ? `<div class="row tight" role="status"><p>${msg}</p><button type="button" class="btn plain" id="kMini">Chơi mini-game kiếm xu</button></div>` : '';
-    BO.ui.sheet('Nhà bếp của ' + N, `${seg}<p class="purse-line">${A('coin')}<b>${BO.state.coin.toLocaleString('vi-VN')}</b> xu</p>${poor}${views[tab]()}`, body => {
+    BO.ui.sheet(tab === 'market' ? 'Cửa hàng đi chợ' : 'Nhà bếp của ' + N, `${seg}<p class="purse-line">${A('coin')}<b>${BO.state.coin.toLocaleString('vi-VN')}</b> xu</p>${poor}${views[tab]()}`, body => {
       const on = (sel, fn) => body.querySelectorAll(sel).forEach(b => b.onclick = () => { BO.audio.unlock(); msg = ''; fn(b); });
       on('[data-ktab]', b => { sfx('click'); sheet.scrollTop = 0; show(b.dataset.ktab, `[data-ktab=${b.dataset.ktab}]`); });
       on('[data-buy]', b => { buy([b.dataset.buy]); show('market', `[data-buy=${b.dataset.buy}]`); });
       on('[data-fill]', b => { const d = BO.DISHES.find(d => d.id === b.dataset.fill), ok = buy(BO.eco.missing(d)); show('cook', `[data-${ok ? 'cook' : 'fill'}=${d.id}]`); });
       on('[data-cook]', b => start(BO.DISHES.find(d => d.id === b.dataset.cook)));
       on('#kMini', () => BO.game.startMini());
-    });
+    }, tab === 'market' ? 'shop' : '');
     sheet.scrollTop = focus?.includes('ktab') ? 0 : y;
     if (focus) sheet.querySelector(focus)?.focus({ preventScroll: true });
   }
@@ -132,7 +132,7 @@
 
   BO.kitchen = {
     get active() { return !!st; },
-    open(which = 'cook') { sfx('click'); msg = ''; tab = which; show(which); document.getElementById('sheet').scrollTop = 0; },
+    open(which = 'cook') { sfx('click'); msg = ''; tab = which; show(which); document.getElementById('sheetBody').scrollTop = 0; },
     close, start,
     tray: () => [
       { id: 'cook', name: 'Nấu ăn', tap: () => BO.kitchen.open('cook') },

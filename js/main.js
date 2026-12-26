@@ -49,6 +49,7 @@
   BO.pet.render();
   BO.ui.refresh();
   BO.care.sync();
+  BO.notice.sync();
   BO.stage.layout();
   G.go('menu');
   BO.stage.layout();
@@ -65,7 +66,7 @@
   document.addEventListener('visibilitychange', () => {
     BO.audio.hidden(document.hidden);
     if (document.hidden) { BO.store.save(); return; }
-    if (BO.store.persistent) { BO.store.load(); BO.ui.refresh(); BO.care.sync(); }   // trừ chỉ số cho thời gian tab bị ẩn
+    if (BO.store.persistent) { BO.store.load(); BO.ui.refresh(); BO.care.sync(); BO.notice.sync(); }   // trừ chỉ số cho thời gian tab bị ẩn
   });
   addEventListener('pagehide', () => BO.store.save());
 }

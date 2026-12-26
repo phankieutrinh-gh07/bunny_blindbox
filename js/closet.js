@@ -6,7 +6,7 @@
   const outfit = id => BO.OUTFITS.find(o => o.id === id);
   let cat = BO.CATS[0], back = 'bedroom';
 
-  /* Icon ngăn tủ: hình một màu, ăn theo màu chữ của nút */
+  /* Icon ngăn tủ: hình một màu ăn theo màu chữ của nút, viền tô trong style.css */
   const ICON = {
     hair: 'M12 46V27Q12 8 30 8Q48 8 48 27V46Q41 49 38 41V30Q30 30 24 21Q23 29 22 31V41Q19 49 12 46Z',
     top: 'M21 11Q30 18 39 11L53 19L47 31L41 28V49H19V28L13 31L7 19Z',
@@ -16,7 +16,7 @@
     head: 'M10 40Q8 14 29 13Q48 13 48 37Q55 38 56 43Q42 48 30 45Q18 44 10 40Z',
     extra: 'M20 26Q20 9 30 9Q40 9 40 26H35.500Q35.500 14 30 14Q24.500 14 24.500 26ZM11 27H49L45 48Q30 52 15 48Z',
   };
-  const glyph = d => `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="${d}" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>`;
+  const glyph = d => `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`;
 
   cats.innerHTML = BO.CATS.map(c => `<button type="button" data-cat="${c.id}" aria-label="${c.name}">${glyph(ICON[c.id])}</button>`).join('');
   swatches.innerHTML = Object.entries(BO.HAIR_COLORS).map(([id, c]) => `<button type="button" data-color="${id}" aria-label="Màu tóc ${c.name}" title="${c.name}" style="--c:${c.c[0]};--e:${c.c[2]}"></button>`).join('');

@@ -11,11 +11,6 @@
 .bx i.low{clip-path:inset(56px 0 0)}.bx i.up{clip-path:inset(0 0 264px)}
 .bx .in{background:#F3DFCD;box-shadow:inset 0 0 0 2px var(--edge)}.bx .f-left.in,.bx .f-right.in{background:#E9CFBC}.bx .in.up,.bx .f-top.in{background:#FBEFE0}
 .lid{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 56px -60px}
-/* Hộp nguyên xoay chậm trong bảng Hộp mù */
-.showbox{display:grid;place-items:center;height:264px;margin:0 0 6px;perspective:900px}
-.showbox .bx{grid-area:1/1;z-index:1;margin:-40px 0;scale:.7;animation:turn 9s infinite ease-in-out}
-.showbox::after{content:"";grid-area:1/1;align-self:end;width:200px;height:22px;border-radius:50%;background:var(--sand)}
-@keyframes turn{0%,100%{transform:rotateX(-10deg) rotateY(-34deg)}50%{transform:rotateX(-10deg) rotateY(30deg)}}
 
 /* ---------- Màn khui hộp ---------- */
 #unbox{position:absolute;inset:0;z-index:16;overflow:hidden;background:var(--hearts) 50% 50%/116px,#FFE3DC;touch-action:none}
@@ -28,9 +23,9 @@
 .ub-rays{position:absolute;left:50%;top:50%;width:190vmax;height:190vmax;margin:-95vmax;opacity:0;transition:opacity .5s;background:repeating-conic-gradient(color-mix(in srgb,var(--t) 45%,#fff) 0 10deg,transparent 10deg 20deg);animation:spin 40s linear infinite}
 .ub-rays.on{opacity:.8}
 @keyframes spin{to{transform:rotate(1turn)}}
-.ub-tip{position:absolute;z-index:3;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 136px);padding:8px 20px;border:var(--line);border-radius:24px;background:var(--paper);font-size:18px;font-weight:700;text-align:center;pointer-events:none}.ub-tip:empty{display:none}
+.ub-tip{position:absolute;z-index:3;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 136px);padding:10px 26px 13px;font-size:18px;font-weight:700;text-align:center;pointer-events:none}.ub-tip:empty{display:none}
 .ub-acts{position:absolute;z-index:3;left:12px;right:12px;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:center;gap:12px;pointer-events:none}.ub-acts>*{pointer-events:auto}
-.ub-x{position:absolute;z-index:4;right:14px;top:calc(14px + env(safe-area-inset-top,0px));width:48px;height:48px;border:var(--line);border-radius:50%;background:var(--paper);font-size:30px;line-height:1}
+.star.ub-x{z-index:4;right:12px;top:calc(12px + env(safe-area-inset-top,0px))}
 .ub-pouch{position:absolute;width:calc(180px*var(--s));height:calc(240px*var(--s));transform:translate(-50%,-50%);cursor:grab;outline-offset:8px;border-radius:14px;touch-action:none}
 .ub-pouch.open{cursor:pointer}
 .ub-foil{position:absolute;left:0;top:0;width:180px;height:240px;scale:var(--s);transform-origin:0 0;pointer-events:none}

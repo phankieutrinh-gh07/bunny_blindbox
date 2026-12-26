@@ -52,7 +52,7 @@
         root.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
           const to = +b.dataset.go;
           if (!PAGES[to]) return BO.ui.closeSheet();
-          BO.audio.sfx('click'); show(to); sheet.scrollTop = 0; body.querySelector('.steps .btn:last-child').focus({ preventScroll: true });
+          BO.audio.sfx('click'); show(to); body.scrollTop = 0; body.querySelector('.steps .btn:last-child').focus({ preventScroll: true });
         });
       });
       show(0);

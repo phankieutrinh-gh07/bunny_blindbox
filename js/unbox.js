@@ -106,8 +106,6 @@
   /* ---------- Hộp 3D ---------- */
   const face = (cls, art = '') => `<i class="${cls}"${art && ` style="background-image:url(${BO.src(`assets/box/${art}.webp`)})"`}></i>`;
   const shell = `${face('f-back in low')}${face('f-left in low')}${face('f-right in low')}${face('f-left out low', 'side')}${face('f-right out low', 'side')}`;
-  /* Hộp nguyên xoay chậm, dùng trong bảng Mở hộp mù */
-  BO.boxHTML = () => `<div class="showbox" aria-hidden="true"><div class="bx">${face('f-front out', 'front')}${face('f-back out', 'front')}${face('f-left out', 'side')}${face('f-right out', 'side')}${face('f-top out', 'top')}</div></div>`;
 
   let token = 0, raf = 0, S = null;
   const alive = my => my === token, wait = ms => new Promise(r => setTimeout(r, BO.reduced.matches ? Math.min(ms, 60) : ms));
@@ -134,7 +132,7 @@
     const my = ++token, my$ = s => root.querySelector(s), n = got.length;
     const best = Object.keys(R).findLast(k => got.some(g => g.tier === k));
     S = { got, last: 0, tears: [], box: null, rx: -13, ry: -24, tx: -13, ty: -24, shake: 0, seen: false };
-    root.innerHTML = `<div class="ub-rays" style="--t:${R[best].color}"></div><div class="ub-stage"></div><p class="ub-tip" role="status"></p><div class="ub-acts"></div><button type="button" class="ub-x" aria-label="Đóng">×</button>`;
+    root.innerHTML = `<div class="ub-rays" style="--t:${R[best].color}"></div><div class="ub-stage"></div><p class="ub-tip pill" role="status"></p><div class="ub-acts"></div><button type="button" class="star ub-x" aria-label="Đóng"></button>`;
     root.hidden = false; document.querySelectorAll('#hud,#stage,#dock').forEach(e => e.inert = true);
     cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
     play(my).catch(e => { console.error(e); if (alive(my)) close(); });

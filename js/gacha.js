@@ -12,11 +12,11 @@
   const views = {
     box: () => {
       const c = BO.state.coin;
-      return `${BO.boxHTML()}
+      return `<div class="pack"><img src="${BO.src('assets/box/pouch.webp')}" alt="" draggable="false"></div>
       <p class="center">Còn tối đa <b>${G.pity - BO.state.pity}</b> món nữa là chắc chắn có đồ Hiếm trở lên.</p>
       <p class="purse-line">${A('coin')}<b>${c.toLocaleString('vi-VN')}</b> xu</p>
       <div class="row">
-        <button type="button" class="btn" data-pull="1" ${c < G.price ? 'disabled' : ''}>Hộp 1 món ${A('coin')}${G.price}</button>
+        <button type="button" class="btn" data-pull="1" ${c < G.price ? 'disabled' : ''}>Mở ngay! ${A('coin')}${G.price}</button>
         <button type="button" class="btn" data-pull="5" ${c < G.five ? 'disabled' : ''}>Hộp 5 món ${A('coin')}${G.five}</button>
       </div>
       <div class="row tight">${c < G.price ? `<p>Còn thiếu ${G.price - c} xu để mở một hộp.</p>` : ''}<button type="button" class="btn plain" id="toMini">Chơi mini-game kiếm xu</button></div>`;
@@ -32,7 +32,7 @@
 
   function show(which = tab) {
     tab = which;
-    BO.ui.sheet('Hộp mù Bunny', seg() + views[tab](), root => {
+    BO.ui.sheet('Xé túi mù', seg() + views[tab](), root => {
       const on = (sel, fn) => root.querySelectorAll(sel).forEach(b => b.onclick = () => { BO.audio.unlock(); fn(b); });
       on('[data-gtab]', b => { sfx('click'); show(b.dataset.gtab); root.querySelector(`[data-gtab=${tab}]`).focus(); });
       on('[data-pull]', b => pull(+b.dataset.pull));

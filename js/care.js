@@ -29,7 +29,7 @@
     if (kind().tasks.includes('food')) for (const id of ['rice', 'carrot', 'veg']) s.pantry[id] = (s.pantry[id] || 0) + 1;      // giỏ thăm bệnh
     sfx(kind().sfx); sync(); BO.rooms.refreshTray(); BO.store.save();
     if (!BO.pet.fsm.is('sleep')) BO.pet.say('Mình thấy trong người khó chịu quá…', 4200);
-    BO.ui.toast(`${N} bị ốm rồi! Chạm nút Chăm sóc để giúp nhé`);
+    BO.notice.add('sick');
   }
   function done(task) {
     const s = ill();
@@ -47,7 +47,7 @@
     if (BO.pet.fsm.is('sleep')) BO.pet.wake(); else BO.pet.fsm.go('happy', 'dance');
     BO.fx.burst('star', c.x, c.y - 60, 14, { spread: 170, size: 32, ms: 1200 });
     BO.pet.say('Mình khoẻ lại rồi! Cảm ơn bạn nhiều nha!', 4200);
-    BO.ui.toast(`${N} đã khỏi bệnh! Thưởng ${coin} xu và ${exp} EXP`);
+    BO.notice.add('well');
   }
 
   /* ---------- Từng việc chăm sóc ---------- */

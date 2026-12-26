@@ -5,7 +5,7 @@
 <title>Bunny Blind Bag</title>
 <meta name="claude:search" content="Bunny Blind Bag là game nuôi thú ảo 2D bằng tiếng Việt, phong cách 2D dễ thương. Người chơi chăm cô bé Bunny, thay kiểu tóc và phối quần áo: đi chợ mua nguyên liệu và tự nấu ăn, tắm, ru ngủ, chăm sóc khi bị ốm, trang trí phòng ngủ, chơi mini-game Hứng kẹo, Bắn gà không gian, Xếp khối kẹo, Bunny giao rau, Tiệm nail kiếm xu rồi xé hộp mù gacha lấy quần áo, giày dép, phụ kiện. Có cấp độ, nhiệm vụ hằng ngày và nhạc nền. Virtual pet, dress-up, blind bag game.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffc9c8">
+<meta name="theme-color" content="#ffdcde">
 <meta name="apple-mobile-web-app-title" content="Bunny Bag">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bunny Blind Bag">
@@ -23,21 +23,14 @@
   <div class="wall"></div><div class="floor"></div>
 
   <header id="hud">
-    <div class="level" aria-label="Cấp độ"><strong id="lv">1</strong><span class="exp"><i id="expBar"></i><small id="expTxt"></small></span></div>
+    <div class="level" aria-label="Cấp độ"><strong id="lv" class="white">1</strong><span class="exp pill"><span class="tube"><i id="expBar"></i></span><small id="expTxt"></small></span></div>
     <div id="gauges"></div>
     <div class="wallet">
-      <div class="purse" data-art="coin"><b id="coinTxt"></b><button type="button" id="addCoin" data-art="i_plus" aria-label="Kiếm thêm xu"></button></div>
-      <div class="purse" data-art="gem"><b id="gemTxt"></b><button type="button" id="addGem" data-art="i_plus" aria-label="Kiếm đá quý qua nhiệm vụ"></button></div>
+      <div class="purse pill" data-art="coin"><b id="coinTxt"></b><button type="button" id="addCoin" data-art="i_plus" aria-label="Kiếm thêm xu"></button></div>
+      <div class="purse pill" data-art="gem"><b id="gemTxt"></b><button type="button" id="addGem" data-art="i_plus" aria-label="Kiếm đá quý qua nhiệm vụ"></button></div>
       <button type="button" class="round" id="questBtn" data-art="i_quest" aria-label="Nhiệm vụ"></button>
-      <button type="button" class="round" id="gear" data-art="i_gear" aria-label="Cài đặt" aria-expanded="false" aria-controls="settings"></button>
-    </div>
-    <div id="settings" role="group" aria-label="Cài đặt" hidden>
-      <button type="button" id="bgm" role="switch" data-art="i_note"><span>Nhạc nền</span><b></b></button>
-      <div class="track" data-art="i_track"><span>Đổi bài<small id="trackName"></small></span>
-        <button type="button" id="trackPrev" aria-label="Bài trước">‹</button><button type="button" id="trackNext" aria-label="Bài sau">›</button></div>
-      <button type="button" id="sfx" role="switch" data-art="i_sound"><span>Hiệu ứng</span><b></b></button>
-      <button type="button" id="guideBtn" data-art="i_book"><span>Hướng dẫn</span></button>
-      <button type="button" id="backBtn" data-art="i_back"><span>Về màn hình chính</span></button>
+      <button type="button" class="round" id="bellBtn" data-art="i_bell" aria-label="Thông báo"><i class="count" hidden></i></button>
+      <button type="button" class="round" id="gear" data-art="i_gear" aria-label="Cài đặt" aria-haspopup="dialog"></button>
     </div>
   </header>
 
@@ -67,12 +60,14 @@
       <div id="tray" role="group" aria-label="Đồ dùng trong phòng"></div>
       <div id="closet" hidden>
         <div id="cats" class="cats" role="group" aria-label="Ngăn tủ đồ"></div>
-        <div id="swatches" role="group" aria-label="Màu tóc"></div>
-        <div id="grid" class="grid" role="group" aria-label="Món đồ trong ngăn"></div>
+        <div class="rack">
+          <div id="swatches" role="group" aria-label="Màu tóc"></div>
+          <div id="grid" class="grid" role="group" aria-label="Món đồ trong ngăn"></div>
+        </div>
       </div>
       <div id="decor" hidden>
         <div id="dcats" class="cats" role="group" aria-label="Chỗ muốn đổi"></div>
-        <div id="dgrid" class="grid" role="group" aria-label="Các bộ nội thất"></div>
+        <div class="rack"><div id="dgrid" class="grid" role="group" aria-label="Các bộ nội thất"></div></div>
         <div id="dbar"></div>
       </div>
     </div>
@@ -81,11 +76,11 @@
   <section id="title">
     <h1><img src="assets/ui/logo.webp" width="1000" height="594" alt="Bunny Blind Bag" draggable="false"></h1>
     <div class="menu">
-      <button type="button" class="btn big" id="playBtn">Chơi với Bunny</button>
+      <button type="button" class="btn big white" id="playBtn">Chơi với Bunny</button>
       <div class="links">
-        <button type="button" class="link" id="installBtn" hidden>Cài lên máy</button>
-        <button type="button" class="link" id="howBtn">Cách chơi</button>
-        <button type="button" class="link" id="resetBtn">Chơi lại từ đầu</button>
+        <button type="button" class="link pill" id="installBtn" hidden>Cài lên máy</button>
+        <button type="button" class="link pill" id="howBtn">Cách chơi</button>
+        <button type="button" class="link pill" id="resetBtn">Chơi lại từ đầu</button>
       </div>
     </div>
   </section>
@@ -93,12 +88,12 @@
   <section id="mini" aria-label="Mini-game" hidden>
     <canvas id="miniCanvas"></canvas>
     <div class="miniTop" id="miniTop"><span>Điểm <b id="miniScore">0</b></span><span id="miniInfo"></span><span class="miniBtns"><button type="button" class="round" id="miniPause" data-art="i_pause" aria-label="Tạm dừng"></button><button type="button" class="btn plain" id="miniQuit">Thoát</button></span></div>
-    <p class="miniTip" id="miniTip"></p>
+    <p class="miniTip pill" id="miniTip"></p>
     <div id="pad" role="group" aria-label="Nút điều khiển" hidden>
       <button type="button" class="round left" data-key="ArrowLeft" data-art="i_left" aria-label="Sang trái"></button><button type="button" class="round right" data-key="ArrowRight" data-art="i_left" aria-label="Sang phải"></button><button type="button" class="round soft" data-key="ArrowDown" data-art="i_left" aria-label="Rơi nhanh"></button><button type="button" class="round slam" data-key="Space" data-art="i_slam" aria-label="Thả xuống ngay"></button><button type="button" class="round turn" data-key="ArrowUp" data-art="i_turn" aria-label="Xoay khối"></button>
     </div>
-    <div id="miniPaused" class="miniBox" hidden><h2>Tạm dừng</h2><div class="row"><button type="button" class="btn plain" id="pauseQuit">Thoát</button><button type="button" class="btn" id="pauseGo">Chơi tiếp</button></div></div>
-    <div id="miniEnd" class="miniBox" hidden><h2 id="miniResult"></h2><p id="miniReward"></p><div class="row"><button type="button" class="btn plain" id="miniHome">Về phòng</button><button type="button" class="btn plain" id="miniBag">Mở hộp mù</button><button type="button" class="btn" id="miniAgain">Chơi lại</button></div></div>
+    <div id="miniPaused" class="miniBox cloud" hidden><h2>Tạm dừng</h2><div class="row"><button type="button" class="btn plain" id="pauseQuit">Thoát</button><button type="button" class="btn" id="pauseGo">Chơi tiếp</button></div></div>
+    <div id="miniEnd" class="miniBox cloud" hidden><h2 id="miniResult"></h2><p id="miniReward"></p><div class="row"><button type="button" class="btn plain" id="miniHome">Về phòng</button><button type="button" class="btn plain" id="miniBag">Mở hộp mù</button><button type="button" class="btn" id="miniAgain">Chơi lại</button></div></div>
   </section>
 
   <section id="cook" aria-label="Nấu ăn" hidden></section>
@@ -107,16 +102,29 @@
 
   <div id="say" role="status" hidden></div>
   <div id="fx" aria-hidden="true"></div>
-  <div id="toast" role="status"></div>
+  <div id="toast" class="pill" role="status"></div>
 </div>
 
-<dialog id="sheet" aria-labelledby="sheetTitle">
-  <div class="head"><h2 id="sheetTitle"></h2><button type="button" id="sheetClose" aria-label="Đóng">×</button></div>
-  <div id="sheetBody"></div>
+<dialog id="sheet" class="cloud" aria-labelledby="sheetTitle">
+  <div class="head"><h2 id="sheetTitle"></h2><button type="button" class="star" id="sheetClose" aria-label="Đóng"></button></div>
+  <div class="body" id="sheetBody"></div>
+</dialog>
+
+<dialog id="settings" class="cloud" aria-labelledby="setTitle">
+  <div class="head"><h2 id="setTitle"></h2><button type="button" class="star" id="setClose" aria-label="Đóng"></button></div>
+  <div class="body">
+    <label for="bgmVol" data-art="i_note">Nhạc nền</label>
+    <div class="vol"><input type="range" id="bgmVol" min="0" max="100" step="5"><button type="button" id="bgm" role="switch" aria-label="Nhạc nền"><b></b></button></div>
+    <div class="track" data-art="i_tape"><span>Chuyển nhạc<small id="trackName"></small></span><button type="button" class="btn" id="trackNext">Đổi bài ♫</button></div>
+    <label for="sfxVol" data-art="i_sound">Âm thanh</label>
+    <div class="vol"><input type="range" id="sfxVol" min="0" max="100" step="5"><button type="button" id="sfx" role="switch" aria-label="Âm thanh"><b></b></button></div>
+    <div class="row"><button type="button" class="btn plain" id="guideBtn">Hướng dẫn</button><button type="button" class="btn tie" id="backBtn">Về màn hình chính</button></div>
+  </div>
 </dialog>
 
 <script src="js/config.js"></script>
 <script src="js/sounds.js"></script>
+<script src="js/news.js"></script>
 <script src="js/art-data.js"></script>
 <script src="js/core.js"></script>
 <script src="js/audio.js"></script>
@@ -138,6 +146,7 @@
 <script src="js/kitchen.js"></script>
 <script src="js/care.js"></script>
 <script src="js/guide.js"></script>
+<script src="js/notice.js"></script>
 <script src="js/main.js"></script>
 <script src="js/pwa.js"></script>
 </body>

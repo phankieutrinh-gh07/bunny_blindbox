@@ -115,7 +115,7 @@
       const b = await read(tr.file);
       if (mine !== ticket || document.hidden) return;
       if (song.dataset.file !== tr.file) { song.src = b ? urls[tr.file] ||= URL.createObjectURL(b) : pathOf(tr.file); song.dataset.file = tr.file; }
-      song.loop = true; song.volume = BO.clamp(tr.volume ?? CFG.musicVolume, 0, 1);
+      song.loop = true; song.volume = songVolume(tr);
       await song.play();
     } catch (e) {
       if (mine !== ticket || e.name === 'AbortError' || e.name === 'NotAllowedError') return;      // bị chặn thì lần chạm sau phát lại
@@ -139,7 +139,7 @@
     }
     let a = c.find(a => a.paused || a.ended);
     if (!a) { if (c.length < 4) a = c[0].cloneNode(); else a = c.shift(); c.push(a); }      // tối đa 4 tiếng giống nhau cùng lúc
-    a.currentTime = 0; a.volume = BO.clamp(CFG.sfxVolume, 0, 1); a.play().catch(() => {});
+    a.currentTime = 0; a.volume = BO.clamp(CFG.sfxVolume * vol('sfx'), 0, 1); a.play().catch(() => {});
   }
 
   function schedule() {
@@ -173,6 +173,8 @@
     timer = setInterval(schedule, 100);
   }
   const ramp = (bus, v, t = 0.15) => bus.gain.setTargetAtTime(v, ctx.currentTime, t);
+  const vol = k => BO.state.settings[k + 'Vol'] / 100;      // thanh kéo trong Cài đặt, 0 tới 1
+  const songVolume = tr => BO.clamp((tr.volume ?? CFG.musicVolume) * vol('bgm'), 0, 1);
 
   BO.audio = {
     tracks: LIST.map(t => t.name),
@@ -195,8 +197,8 @@
       if (!AC) return;
       ctx = new AC();
       master = ctx.createDynamicsCompressor(); master.connect(ctx.destination);
-      bgmBus = ctx.createGain(); bgmBus.gain.value = 0.55; bgmBus.connect(master);
-      sfxBus = ctx.createGain(); sfxBus.connect(master);
+      bgmBus = ctx.createGain(); bgmBus.gain.value = 0.55 * vol('bgm'); bgmBus.connect(master);
+      sfxBus = ctx.createGain(); sfxBus.gain.value = vol('sfx'); sfxBus.connect(master);
       noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
       const d = noiseBuf.getChannelData(0);
       for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -213,8 +215,16 @@
     },
     /* Đổi nơi: tên phòng, tên mini-game hoặc 'menu' */
     place(name) { place = name; playBgm(); },
-    setBgm(on) { BO.state.settings.bgm = on; if (ctx) { ramp(bgmBus, on ? 0.55 : 0, 0.05); playBgm(); } BO.store.save(); },
-    setSfx(on) { BO.state.settings.sfx = on; BO.store.save(); },
+    setBgm(on) { const s = BO.state.settings; s.bgm = on; if (on) s.bgmVol ||= 50; if (ctx) { ramp(bgmBus, on ? 0.55 * vol('bgm') : 0, 0.05); playBgm(); } BO.store.save(); },
+    setSfx(on) { const s = BO.state.settings; s.sfx = on; if (on) s.sfxVol ||= 50; if (ctx) ramp(sfxBus, vol('sfx'), 0.05); BO.store.save(); },
+    /* k = 'bgm' hoặc 'sfx', v từ 0 tới 100 */
+    setVol(k, v) {
+      const s = BO.state.settings, on = v > 0, was = s[k];
+      s[k + 'Vol'] = v; s[k] = on;
+      if (!ctx) return;
+      ramp(k === 'bgm' ? bgmBus : sfxBus, (k === 'bgm' ? 0.55 : 1) * v / 100, 0.05);
+      if (k === 'bgm') { if (was !== on) playBgm(); if (tune?.file) song.volume = songVolume(tune); }
+    },
     changeTrack(dir) {
       const s = BO.state.settings, n = LIST.length;
       s.track = (s.track + dir + n) % n;
