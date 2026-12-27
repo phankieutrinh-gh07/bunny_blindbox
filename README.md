@@ -46,7 +46,7 @@ Lần sau sửa game: trong GitHub Desktop bấm **Commit** rồi **Push**, Verc
 
 `.vercelignore` liệt kê những thứ không đưa lên web (`tools`, `logo`, bản một file). `.gitignore` bỏ `Bunny-Blind-Bag.html` khỏi GitHub vì gói lại lúc nào cũng được. Trên Vercel tên file phân biệt chữ hoa, chữ thường.
 
-## Tài khoản (chưa mở cho người chơi)
+## Tài khoản
 
 Người chơi đặt tên và mật khẩu, không cần email hay số điện thoại. Quên mật khẩu thì dùng mã khôi phục. Bản lưu trong máy vẫn là chính nên mất mạng vẫn chơi được. Hai máy cùng có xu, đồ mới khác nhau thì game hỏi chọn bản nào, bản kia được cất 30 ngày.
 
