@@ -11,6 +11,15 @@
    ============================================================ */
 BO.NEWS = [
   {
+    date: '27/12/2026', title: 'Giữ xu và đồ khi đổi máy', icon: 'heart',
+    lines: [
+      'Tạo tài khoản để chơi tiếp cùng một Bunny trên máy tính, Android và iPhone',
+      'Vào Cài đặt, chọn Tài khoản. Nên tạo trên máy đang có nhiều xu và đồ nhất',
+      'Nhớ cất mã khôi phục, quên mật khẩu thì cần mã này để lấy lại',
+      'Điện thoại màn hình nhỏ giờ hiện đủ món trong từng phòng',
+    ],
+  },
+  {
     date: '27/12/2026', title: 'Giao diện mây hồng tai thỏ', icon: 'i_bell',
     lines: [
       'Toàn bộ khung, nút và thanh chỉ số có áo mới',
