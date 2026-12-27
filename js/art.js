@@ -77,7 +77,10 @@
       if (!cache[id]) { const [w, h] = BO.ART[id], i = new Image(); i.src = prop(id); cache[id] = { img: i, w, h }; }
       return cache[id];
     },
-    /* Tải và giải mã trước mọi ảnh để không khựng khi đổi phòng hay thay đồ */
-    preload: () => Promise.allSettled(BO.IMAGES.map(p => { const i = new Image(); i.src = src(p); return i.decode(); })),
+    /* Tải và giải mã trước mọi ảnh để không khựng khi đổi phòng hay thay đồ. Mỗi lượt 6 ảnh, làm hết một lúc thì máy ít bộ nhớ như iPhone 7 dễ bị quá tải */
+    preload() {
+      const list = [...BO.IMAGES], run = async () => { for (let p; p = list.shift();) { const i = new Image(); i.src = src(p); await i.decode().catch(() => {}); } };
+      return Promise.all(Array.from({ length: 6 }, run));
+    },
   };
 }

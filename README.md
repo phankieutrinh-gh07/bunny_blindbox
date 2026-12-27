@@ -87,6 +87,7 @@ assets/             Ảnh .webp: wear (quần áo), art (đồ vật, icon), box
 tools/              Xưởng xuất hình và script gói một file, game không cần tới khi chạy
 js/main.js          State machine cấp game và vòng lặp chính
 js/pwa.js           Đăng ký service worker, nút Cài lên máy
+js/compat.js        Bù lệnh còn thiếu cho iOS 15 (iPhone 7), hiện bảng báo lỗi khi game bị kẹt
 sw.js               Service worker: lưu file để chơi offline
 manifest.json       Tên, icon, màu khi cài như app
 icons/              Icon app, dựng từ hình Bunny, và ảnh hiện khi gửi link (share.jpg)

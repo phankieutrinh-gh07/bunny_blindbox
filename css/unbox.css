@@ -21,6 +21,8 @@
 .ub-in{position:absolute;left:30px;top:50px;width:180px;height:240px;max-width:none;transform:translate3d(0,10px,0) scale(.8)}
 .bx .ub-glow{top:-190px;height:440px;opacity:0;transform:translateZ(-56px);backface-visibility:visible;clip-path:polygon(18% 100%,82% 100%,128% 0,-28% 0);background:linear-gradient(transparent,color-mix(in srgb,var(--t) 35%,#fff) 60%,#fff)}
 .ub-rays{position:absolute;left:50%;top:50%;width:190vmax;height:190vmax;margin:-95vmax;opacity:0;transition:opacity .5s;background:repeating-conic-gradient(color-mix(in srgb,var(--t) 45%,#fff) 0 10deg,transparent 10deg 20deg);animation:spin 40s linear infinite}
+/* iOS 15 chưa biết color-mix thì dùng thẳng màu độ hiếm, tia sáng cho nhạt bớt */
+@supports not (color:color-mix(in srgb,red,red)){.bx .ub-glow{background:linear-gradient(transparent,var(--t) 60%,#fff)}.ub-rays{background:repeating-conic-gradient(var(--t) 0 10deg,transparent 10deg 20deg)}#unbox .ub-rays.on{opacity:.4}}
 .ub-rays.on{opacity:.8}
 @keyframes spin{to{transform:rotate(1turn)}}
 .ub-tip{position:absolute;z-index:3;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 136px);padding:10px 26px 13px;font-size:18px;font-weight:700;text-align:center;pointer-events:none}.ub-tip:empty{display:none}

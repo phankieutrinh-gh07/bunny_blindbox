@@ -3,7 +3,7 @@
 {
   const CFG = { music: [], at: {}, sfx: {}, musicVolume: .5, sfxVolume: .8, builtIn: true, ...BO.SOUND };
   CFG.sfx = { ...CFG.sfx };
-  let ctx = null, master, bgmBus, sfxBus, noiseBuf;
+  let ctx = null, mute = false, master, bgmBus, sfxBus, noiseBuf;      // mute = máy này không mở được âm thanh
   let timer = 0, step = 0, nextAt = 0, tune = null, place = 'menu';      // tune = bài đang phát, place = đang ở phòng hoặc game nào
   const hz = midi => 440 * 2 ** ((midi - 69) / 12);
 
@@ -176,6 +176,19 @@
   const vol = k => BO.state.settings[k + 'Vol'] / 100;      // thanh kéo trong Cài đặt, 0 tới 1
   const songVolume = tr => BO.clamp((tr.volume ?? CFG.musicVolume) * vol('bgm'), 0, 1);
 
+  function build(AC) {
+    ctx = new AC();
+    master = ctx.createDynamicsCompressor(); master.connect(ctx.destination);
+    bgmBus = ctx.createGain(); bgmBus.gain.value = 0.55 * vol('bgm'); bgmBus.connect(master);
+    sfxBus = ctx.createGain(); sfxBus.gain.value = vol('sfx'); sfxBus.connect(master);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    ctx.resume().catch(() => {});
+    if (MINE.length || Object.keys(CFG.at).length) { song = new Audio(HUSH); song.play().catch(() => {}); }
+    for (const name in CFG.sfx) if (SFX[name]) loading[name] = loadClip(name);
+  }
+
   BO.audio = {
     tracks: LIST.map(t => t.name),
     songs: MINE.map(t => t.file).join('|'),      // để biết danh sách nhạc riêng vừa đổi
@@ -194,17 +207,8 @@
         return;
       }
       const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      ctx = new AC();
-      master = ctx.createDynamicsCompressor(); master.connect(ctx.destination);
-      bgmBus = ctx.createGain(); bgmBus.gain.value = 0.55 * vol('bgm'); bgmBus.connect(master);
-      sfxBus = ctx.createGain(); sfxBus.gain.value = vol('sfx'); sfxBus.connect(master);
-      noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-      const d = noiseBuf.getChannelData(0);
-      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      ctx.resume().catch(() => {});
-      if (MINE.length || Object.keys(CFG.at).length) { song = new Audio(HUSH); song.play().catch(() => {}); }
-      for (const name in CFG.sfx) if (SFX[name]) loading[name] = loadClip(name);
+      if (!AC || mute) return;
+      try { build(AC); } catch (e) { ctx = null; mute = true; console.warn('Không mở được âm thanh:', e.message); return; }      // im lặng nhưng vẫn vào chơi được
       playBgm();
     },
     sfx(name) {
