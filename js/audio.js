@@ -1,6 +1,6 @@
 /* Âm thanh. Nhạc và tiếng có sẵn được tổng hợp bằng Web Audio, không cần file.
    Muốn dùng file nhạc riêng thì sửa js/sounds.js, không cần sửa file này. */
-{
+(() => {
   const CFG = { music: [], at: {}, sfx: {}, musicVolume: .5, sfxVolume: .8, builtIn: true, ...BO.SOUND };
   CFG.sfx = { ...CFG.sfx };
   let ctx = null, mute = false, master, bgmBus, sfxBus, noiseBuf;      // mute = máy này không mở được âm thanh
@@ -240,4 +240,4 @@
       if (h) song?.pause(); else if (tune?.file) playFile(tune);
     },
   };
-}
+})();

@@ -1,5 +1,5 @@
 /* Thú cưng: state machine, hitbox, ăn, tắm, ngủ. CSS đọc data-state/data-mood/data-anim để diễn. */
-{
+(() => {
   const el = document.getElementById('pet'), say = document.getElementById('say');
   const sfx = n => BO.audio.sfx(n), N = BO.NAME;
   let foam = [], wet = false, washed = 0, lastReward = 0, combo = 0, lastTap = 0, sayTimer = 0;
@@ -261,4 +261,4 @@
     e.preventDefault(); BO.audio.unlock();
     touch('belly', P.center());
   });
-}
+})();

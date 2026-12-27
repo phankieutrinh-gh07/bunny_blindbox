@@ -1,7 +1,7 @@
 /* Màn khui hộp: kéo dải giấy trên hộp để xé, nắp bật ra, túi thiếc trồi lên, xé túi thì hiện món đồ.
    Kết quả đã được BO.eco.pull() quyết định và lưu trước, ở đây chỉ diễn lại.
    Hộp là 6 mặt CSS 3D. Dải giấy bị xé vẽ bằng canvas: từng lát mỏng uốn quanh ngón tay, có mép xơ và vụn giấy. */
-{
+(() => {
   const root = document.getElementById('unbox'), R = BO.RARITY, clamp = BO.clamp, sfx = n => BO.audio.sfx(n);
   const BOX = { w: 240, h: 320, d: 120, y0: 56, y1: 90 };      // khớp với tools/bake.js
   const POUCH = { w: 180, h: 240, d: 0, y0: 0, y1: 25 };
@@ -245,4 +245,4 @@
   root.addEventListener('click', e => { if (e.target.closest('.ub-x')) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && S) { e.stopPropagation(); close(); } }, true);
   BO.unbox = { open, close, Tear, get active() { return !!S; } };
-}
+})();

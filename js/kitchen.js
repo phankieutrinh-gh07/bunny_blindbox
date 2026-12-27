@@ -1,6 +1,6 @@
 /* Nhà bếp: chợ nguyên liệu, công thức và màn nấu ăn (bỏ nguyên liệu, khuấy nồi, tắt bếp đúng lúc).
    Nguyên liệu chỉ bị trừ khi nấu xong, nên thoát giữa chừng không mất gì. Món và giá nằm ở config.js. */
-{
+(() => {
   const A = id => BO.assets.html(id), sfx = n => BO.audio.sfx(n), N = BO.NAME;
   const root = document.getElementById('cook');
   const xu = n => `${A('coin')}${n}`;
@@ -141,4 +141,4 @@
     ],
     dishes: only => BO.DISHES.filter(d => BO.state.dishes[d.id] && (!only || d.heal)).map(d => ({ id: d.id, name: d.name, count: BO.state.dishes[d.id], food: d })),
   };
-}
+})();

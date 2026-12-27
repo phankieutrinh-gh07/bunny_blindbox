@@ -1,5 +1,5 @@
 /* Sân khấu: scale thế giới, hiệu ứng hạt/chữ bay, kéo-thả dùng chung chuột và cảm ứng */
-{
+(() => {
   const $ = id => document.getElementById(id);
   const app = $('app'), stage = $('stage'), world = $('world'), fx = $('fx');
 
@@ -115,4 +115,4 @@
     };
     for (const [n, f] of [['pointermove', onMove], ['pointerup', end], ['pointercancel', end], ['lostpointercapture', end]]) el.addEventListener(n, f);
   };
-}
+})();

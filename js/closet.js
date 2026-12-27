@@ -1,6 +1,6 @@
 /* Tủ đồ trong phòng Thay đồ: hàng ngăn, lưới món, màu tóc, mũi tên đổi nhanh, phối ngẫu nhiên.
    Luật mặc đồ (món nào cởi món nào) nằm ở BO.rooms.wear, ở đây chỉ chọn và vẽ. */
-{
+(() => {
   const $ = id => document.getElementById(id), sfx = n => BO.audio.sfx(n);
   const cats = $('cats'), grid = $('grid'), swatches = $('swatches');
   const outfit = id => BO.OUTFITS.find(o => o.id === id);
@@ -91,4 +91,4 @@
     reveal(o) { pick(BO.CATS.find(c => c.of?.(o)).id); },
     from(room) { if (room && room !== 'dressup') back = room; },
   };
-}
+})();

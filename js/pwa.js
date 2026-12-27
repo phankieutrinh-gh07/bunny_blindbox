@@ -1,6 +1,6 @@
 /* Cài như app: đăng ký service worker và nút "Cài lên máy" ở màn hình chính.
    Mở thẳng bằng file:// hoặc trong khung bị chặn thì phần này tự bỏ qua, game vẫn chạy. */
-{
+(() => {
   const btn = document.getElementById('installBtn');
   const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -25,4 +25,4 @@
       if (ios && !installed) btn.hidden = false;
     } catch (err) { console.info('Không bật được chế độ offline:', err.message); }
   })();
-}
+})();

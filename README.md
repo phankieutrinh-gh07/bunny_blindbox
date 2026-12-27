@@ -96,6 +96,8 @@ fonts/              Baloo 2 (tiếng Việt và latin), giấy phép SIL OFL
 serve.ps1           Máy chủ localhost cho Windows
 ```
 
+Mỗi file trong `js/` bọc trong `(() => { ... })();`. Đừng bọc bằng ngoặc `{ }` trần: Safari trên iPhone chưa cập nhật (trước cuối năm 2023) sẽ báo `Can't find variable` và game đứng ở màn hình bìa.
+
 ## State machine
 
 Có hai máy trạng thái độc lập, dùng chung lớp `BO.FSM`.

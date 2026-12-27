@@ -1,7 +1,7 @@
 /* Trang trí phòng: chọn ngăn, chạm một món để xem thử ngay trong phòng, ưng thì mua bằng xu.
    Bộ nội thất, chỗ đổi được và giá nằm ở BO.SETS, BO.DECOR (config.js). Luật mua nằm ở BO.eco.furnish.
    Hình của một món là <món gốc>_<bộ>, ví dụ lamp_moon; tường và sàn là màu trong style.css ([data-wall]). */
-{
+(() => {
   const $ = id => document.getElementById(id), sfx = n => BO.audio.sfx(n);
   const app = $('app'), root = $('decor'), cats = $('dcats'), grid = $('dgrid'), bar = $('dbar');
   let active = false, slot = 'set', trial = {};      // trial = các món đang xem thử, chưa mua
@@ -92,4 +92,4 @@
     open() { if (!active && BO.DECOR[room()]) { sfx('whoosh'); BO.pet.hush(); toggle(true); } },
     close() { if (active) { sfx('click'); toggle(false); } },
   };
-}
+})();

@@ -1,5 +1,5 @@
 /* HUD, thanh phòng, menu Cài đặt, nhiệm vụ, kiếm xu, thông báo */
-{
+(() => {
   const $ = id => document.getElementById(id);
   const A = id => BO.assets.html(id);
   const sheet = $('sheet'), menu = $('settings'), gear = $('gear'), cloud = $('toast');
@@ -174,4 +174,4 @@
     busy: () => sheet.open || menu.open || BO.unbox.active || BO.kitchen.active,      // đang có màn khác che phòng
     refresh() { for (const k in gauges) gauges[k].shown = -1; drawStats(); drawWallet(); drawSettings(); BO.emit('quests'); },
   };
-}
+})();

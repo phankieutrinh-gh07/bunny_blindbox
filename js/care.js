@@ -1,7 +1,7 @@
 /* Bệnh và chăm sóc. Để đói, để bẩn, thiếu ngủ hoặc tắm xong không lau khô thì nguy cơ (state.risk) tăng dần, tới 100 là ốm.
    Khỏi bệnh bằng cách làm hết các việc của bệnh đó (BO.SICK trong config.js). Bunny không bao giờ chết,
    và luôn chữa được dù hết xu: thuốc được tặng, nguyên liệu nấu cháo có trong giỏ thăm bệnh. */
-{
+(() => {
   const A = id => BO.assets.html(id), sfx = n => BO.audio.sfx(n), N = BO.NAME, C = BO.CONFIG.sick;
   const btn = document.getElementById('sickBtn');
   const TASKS = {
@@ -126,4 +126,4 @@
     },
   };
   BO.on('fed', d => { if (ill() && d.heal && kind().tasks.includes('food')) done('food'); });
-}
+})();

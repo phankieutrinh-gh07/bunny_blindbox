@@ -1,6 +1,6 @@
 /* Mini-game "Xếp khối kẹo": khối rơi xuống, xếp đầy một hàng ngang thì hàng đó biến mất.
    Chạm để xoay, kéo ngang để di chuyển, kéo xuống để rơi nhanh, vuốt mạnh xuống để thả. Có nút trên màn hình và phím mũi tên. */
-{
+(() => {
   const M = BO.mini, g = M.g, sfx = n => BO.audio.sfx(n);
   const COLS = 10, ROWS = 18, HIDE = 2;                       // HIDE: hàng ẩn phía trên để khối mới chui xuống
   const KINDS = [
@@ -130,4 +130,4 @@
     },
     update,
   });
-}
+})();

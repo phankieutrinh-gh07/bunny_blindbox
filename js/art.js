@@ -1,6 +1,6 @@
 /* Hình của game, kiểu 2D phẳng. Nhân vật và tóc là vector (doll.js). Quần áo, đồ vật, icon là ảnh .webp trong assets/,
    muốn đổi món nào thì thay đúng file đó. Quần áo dùng chung khung 300x340 với nhân vật, vị trí ở BO.FIT. */
-{
+(() => {
   const F = BO.FIT, D = BO.doll;
   /* Quần và chân váy nằm dưới vạt áo, yếm thì đeo ngoài áo */
   const mid = worn => BO.OUTFITS.find(o => o.id === worn.body)?.low ? ['body', 'top'] : ['top', 'body'];
@@ -83,4 +83,4 @@
       return Promise.all(Array.from({ length: 6 }, run));
     },
   };
-}
+})();

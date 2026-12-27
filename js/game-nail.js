@@ -1,7 +1,7 @@
 /* Mini-game "Tiệm nail của Bunny": mỗi ca đón vài vị khách. Khách đưa mẫu móng trong bóng nói, mình lau sơn cũ,
    dũa dáng, sơn, vẽ hoạ tiết, đính hạt cho giống mẫu rồi sấy. Làm giống và nhanh thì được nhiều tiền tip, làm chậm không bị thua.
    Muốn chỉnh thì sửa bảng ngay dưới đây: thêm màu sơn ở POLISH, thêm khách ở CLIENTS, độ khó ở order(). */
-{
+(() => {
   const M = BO.mini, g = M.g, sfx = n => BO.audio.sfx(n), rnd = (a = 1, b = 0) => b + Math.random() * (a - b), mix = a => [...a].sort(() => Math.random() - .5);
   const SHIFT = 4;                                                // số khách mỗi ca, người cuối là khách VIP
   const PAY = { nail: 8, heart: 2, perfect: 10, vip: 1.5 };       // điểm mỗi móng đúng, mỗi tim kiên nhẫn còn lại, thưởng giống hết, khách VIP nhân thêm
@@ -345,4 +345,4 @@
       else touch(i, 0, -30, 80, false, true);
     },
   });
-}
+})();

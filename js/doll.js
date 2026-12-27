@@ -1,7 +1,7 @@
 /* Nhân vật gốc và tóc, vẽ vector phẳng trong khung 300x340, trục giữa x=150, gót chân y=332.
    Tóc tách khỏi đầu: back nằm sau lưng, tails là chùm tóc hai bên (đung đưa), front phủ lên trán, top là búi trên đỉnh.
    Màu tóc là bốn màu trong BO.HAIR_COLORS, đường nét không đổi, nên thêm màu mới chỉ cần thêm một dòng ở config.js. */
-{
+(() => {
   const SKIN = '#FFF4F1', LINE = '#D68C90', BLUSH = '#FFB9BD', LASH = '#5E4F54';
 
   /* Viết nửa trái (bắt đầu và kết thúc trên trục giữa), máy tự soi gương thành đường khép kín */
@@ -122,4 +122,4 @@
     /* Đầu đội tóc, dùng làm hình chọn kiểu tóc */
     icon: (id, color) => BO.doll.svg(`<g style="${vars(color)}">${BO.doll.back(id)}${BO.doll.tails(id)}${skull}${eyes}${mouth}${BO.doll.front(id)}</g>`, '-16 -14 332 330', 'class="hair-icon" aria-hidden="true"'),
   };
-}
+})();

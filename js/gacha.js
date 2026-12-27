@@ -1,6 +1,6 @@
 /* Gacha hộp mù: chọn mở hộp, bộ sưu tập, tỉ lệ. Màn xé hộp nằm ở unbox.js.
    BO.eco.pull() quyết định và lưu kết quả trước khi hoạt cảnh chạy, nên tắt game giữa chừng không mất đồ. */
-{
+(() => {
   const A = id => BO.assets.html(id), sfx = n => BO.audio.sfx(n);
   const R = BO.RARITY, G = BO.GACHA;
   let tab = 'box';
@@ -51,4 +51,4 @@
     BO.unbox.open(got, { price, again: () => pull(n) });
   }
   BO.gacha = { open: () => { sfx('click'); show('box'); } };
-}
+})();

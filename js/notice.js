@@ -1,7 +1,7 @@
 /* Hệ thống thông báo: chuông trên thanh chỉ số, đám mây báo tin thả xuống, và bảng Thông báo ba ngăn
    (Bunny: thanh trạng thái, Tin mới: việc vừa xảy ra, Cập nhật: nội dung trong js/news.js).
    Tin lưu trong BO.state.notes dạng { k: loại, v: chi tiết, at: lúc nào }, lời văn viết ở KIND. */
-{
+(() => {
   const $ = id => document.getElementById(id), A = id => BO.assets.html(id), sfx = n => BO.audio.sfx(n), N = BO.NAME, C = BO.CONFIG;
   const bell = $('bellBtn'), badge = bell.querySelector('.count');
   const NEWS = Array.isArray(BO.NEWS) ? BO.NEWS.filter(n => n?.title) : [];
@@ -97,4 +97,4 @@
     /* Vừa vào phòng: có bản cập nhật chưa đọc thì mở ra một lần */
     hello() { if (unseen()) open('news'); },
   };
-}
+})();

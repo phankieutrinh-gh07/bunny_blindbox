@@ -1,5 +1,5 @@
 /* Năm phòng. Mỗi phòng là dữ liệu: đồ đạc (toạ độ ngang/dọc), vị trí nhân vật, khay đồ, và vài hook. */
-{
+(() => {
   const $ = id => document.getElementById(id);
   const back = $('back'), front = $('front'), tray = $('tray'), app = $('app');
   const CLOSET = ['closet', 'closetNav', 'doneBtn'];      // chỉ hiện trong phòng thay đồ
@@ -319,4 +319,4 @@
     },
   };
   BO.on('layout', layout);
-}
+})();

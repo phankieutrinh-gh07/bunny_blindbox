@@ -1,6 +1,6 @@
 /* Mini-game "Bắn gà không gian": Bunny lái đĩa bay bắn cà rốt, gà bay theo đội hình và thả trứng.
    Mọi toạ độ tính bằng đơn vị u (cỡ một con gà), gốc x ở giữa màn hình, nên xoay máy giữa ván vẫn chơi tiếp được. */
-{
+(() => {
   const M = BO.mini, g = M.g, rnd = (a = 1, b = 0) => b + Math.random() * (a - b), sfx = n => BO.audio.sfx(n);
   const LIVES = 3, MAXPOW = 4;
   let u = 40, hw = 5, hu = 16, top = 2, pet = null;
@@ -156,4 +156,4 @@
     },
     update,
   });
-}
+})();

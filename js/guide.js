@@ -1,6 +1,6 @@
 /* Hướng dẫn cách chăm Bunny: tự hiện một lần trước khi vào game, xem lại ở màn hình chính hoặc trong Cài đặt.
    Muốn đổi lời thì sửa PAGES. Con số và tên bệnh, thuốc lấy từ config.js nên chỉnh gameplay là hướng dẫn tự đúng theo. */
-{
+(() => {
   const A = id => BO.assets.html(id), N = BO.NAME, C = BO.CONFIG, S = C.sick;
   const med = k => BO.MEDS.find(m => m.id === k.med);
   const list = a => a.length > 1 ? `${a.slice(0, -1).join(', ')} và ${a.at(-1)}` : a[0];
@@ -59,4 +59,4 @@
       if (then) sheet.addEventListener('close', then, { once: true });
     },
   };
-}
+})();

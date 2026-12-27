@@ -1,7 +1,7 @@
 /* Mini-game "Bunny giao rau": lái xe trên bốn làn đường, né chướng ngại vật, nhặt rau rồi giao tới từng nhà.
    x tính bằng đơn vị u (bề cao một làn) từ mép trái, y là số làn (0 trên cùng), nên xoay máy giữa ván vẫn chơi tiếp được.
    Muốn đổi độ khó thì sửa BUMPS, speed() và row(). */
-{
+(() => {
   const M = BO.mini, g = M.g, rnd = (a = 1, b = 0) => b + Math.random() * (a - b), sfx = n => BO.audio.sfx(n);
   const LIVES = 3, LANES = [0, 1, 2, 3], FOOD = ['carrot', 'veg', 'tomato', 'strawberry'];
   /* Chướng ngại vật: w = bề rộng hình, r = nửa bề ngang khi va, from = gặp từ chặng mấy */
@@ -168,4 +168,4 @@
     up(q) { if (q.touch && tapped) step(q.y < Y(p.y) ? -1 : 1); },
     update,
   });
-}
+})();

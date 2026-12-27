@@ -1,5 +1,5 @@
 /* Khởi động, state machine cấp game và vòng lặp chính */
-{
+(() => {
   const app = document.getElementById('app'), title = document.getElementById('title');
   const show = name => { app.dataset.screen = name; };
 
@@ -69,4 +69,4 @@
     if (BO.store.persistent) { BO.store.load(); BO.ui.refresh(); BO.care.sync(); BO.notice.sync(); }   // trừ chỉ số cho thời gian tab bị ẩn
   });
   addEventListener('pagehide', () => BO.store.save());
-}
+})();

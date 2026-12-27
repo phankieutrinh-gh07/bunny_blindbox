@@ -1,5 +1,5 @@
 /* Lõi: event bus, state machine, lưu trữ, kinh tế. Không đụng tới DOM. */
-{
+(() => {
   const C = BO.CONFIG;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   BO.clamp = clamp;
@@ -263,4 +263,4 @@
     },
     low: k => BO.state.stats[k] < C.lowStat,
   };
-}
+})();
