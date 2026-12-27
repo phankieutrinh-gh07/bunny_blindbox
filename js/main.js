@@ -68,5 +68,13 @@
     if (document.hidden) { BO.store.save(); return; }
     if (BO.store.persistent) { BO.store.load(); BO.ui.refresh(); BO.care.sync(); BO.notice.sync(); }   // trừ chỉ số cho thời gian tab bị ẩn
   });
-  addEventListener('pagehide', () => BO.store.save());
+  addEventListener('pagehide', () => { if (!document.hidden) BO.store.save(); });      // tab đã ẩn thì lưu từ lúc ẩn rồi, lưu nữa là đè lên tab đang chơi
+
+  /* Mở nhiều tab: chỉ tab dùng sau cùng được ghi. Tab kia nghỉ, chạm vào thì đọc bản mới nhất rồi chơi tiếp */
+  const TAB = BO.CONFIG.saveKey + '.tab';
+  const claim = () => { try { localStorage.setItem(TAB, Math.random()); } catch { /* bị chặn lưu trữ */ } };
+  const wake = () => { if (!BO.store.away) return; BO.store.away = false; claim(); BO.store.load(); BO.ui.redraw(); };
+  addEventListener('storage', e => { if (e.key === TAB) BO.store.away = true; });
+  addEventListener('focus', wake); addEventListener('pointerdown', wake, true);
+  claim();
 })();

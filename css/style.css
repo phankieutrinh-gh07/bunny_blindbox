@@ -38,7 +38,9 @@ svg,img{display:block;max-width:100%}img{height:auto;object-fit:contain}
 .cloud::before,.pill::before{content:"";position:absolute;z-index:-1;inset:0;border:1px solid transparent;background:var(--paper) content-box;pointer-events:none}
 .cloud::before{padding:20px;border-image:url(../assets/gui/cloud.svg) 40 40 44 fill/40px 40px 44px round}
 .pill::before{padding:9px;border-image:url(../assets/gui/pill.svg) 21 21 24 fill/21px 21px 24px round}
-.white{color:#fff;-webkit-text-stroke:4px var(--edge);paint-order:stroke fill}
+/* Viền chữ bằng text-shadow: Safari đời cũ vẽ -webkit-text-stroke đè lên chữ, chữ nhỏ thành một cục */
+.white,.float{--o:2px;--ol:var(--edge);text-shadow:var(--o) 0 var(--ol),calc(var(--o)*0.92) calc(var(--o)*0.38) var(--ol),calc(var(--o)*0.71) calc(var(--o)*0.71) var(--ol),calc(var(--o)*0.38) calc(var(--o)*0.92) var(--ol),0 var(--o) var(--ol),calc(var(--o)*-0.38) calc(var(--o)*0.92) var(--ol),calc(var(--o)*-0.71) calc(var(--o)*0.71) var(--ol),calc(var(--o)*-0.92) calc(var(--o)*0.38) var(--ol),calc(var(--o)*-1) 0 var(--ol),calc(var(--o)*-0.92) calc(var(--o)*-0.38) var(--ol),calc(var(--o)*-0.71) calc(var(--o)*-0.71) var(--ol),calc(var(--o)*-0.38) calc(var(--o)*-0.92) var(--ol),0 calc(var(--o)*-1) var(--ol),calc(var(--o)*0.38) calc(var(--o)*-0.92) var(--ol),calc(var(--o)*0.71) calc(var(--o)*-0.71) var(--ol),calc(var(--o)*0.92) calc(var(--o)*-0.38) var(--ol)}
+.white{color:#fff}
 
 /* ---------- Thanh chỉ số và thông tin ---------- */
 #hud::before,#title::before{content:"";position:absolute;z-index:-1;inset:0 0 -14px;pointer-events:none;background:url(../assets/gui/edge.svg) 0 100%/78px 16px repeat-x,linear-gradient(var(--blush),var(--blush)) 0 0/100% calc(100% - 15px) no-repeat}
@@ -170,9 +172,10 @@ button.prop{pointer-events:auto}button.prop:active{transform:scale(.98)}
 .item,.corner,#doneBtn{border:var(--line);border-radius:17px;background:var(--cream);box-shadow:inset 0 -4px 0 #FBE0D8}
 .panel{padding:10px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:var(--line);background:var(--mist);display:grid;gap:8px;flex:1;min-height:0;align-content:start}
 #roomHint{font-size:15px;line-height:1.2;color:var(--soft);text-align:center}
-#tray{display:flex;gap:9px;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:2px}
+/* Canh giữa bằng margin auto: Safari đời cũ không hiểu 'safe center', món đầu khay bị đẩy khuất và không vuốt tới được */
+#tray{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;padding:2px}#tray>:first-child{margin-left:auto}#tray>:last-child{margin-right:auto}
 #tray::-webkit-scrollbar{display:none}
-.item{flex:none;width:96px;min-height:94px;padding:6px 3px 8px;font-size:14px;line-height:1.15;touch-action:pan-x;cursor:grab;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.item{position:relative;flex:0 1 96px;min-width:76px;min-height:94px;padding:6px 3px 8px;font-size:14px;line-height:1.15;touch-action:pan-x;cursor:grab;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .item:hover{background:#FFF}[data-room=bathroom] .item{border-color:var(--violet);box-shadow:inset 0 -4px 0 #EBE1F8}
 .item .pic{height:46px;display:grid;place-items:center;margin-bottom:2px}.item .pic>*{height:46px;width:60px;object-fit:contain}
 .item em{display:flex;align-items:center;gap:3px;font-style:normal;font-size:13px;color:var(--soft)}.item em img{width:16px}
@@ -225,7 +228,7 @@ button.prop{pointer-events:auto}button.prop:active{transform:scale(.98)}
 .ghost{position:absolute;left:0;top:0;width:clamp(64px,11vmin,104px)}.ghost img{width:100%;height:auto}
 .dragging,.dragging *{cursor:grabbing!important}
 .bit{position:absolute}.bit img{width:100%;height:auto}
-.float{position:absolute;white-space:nowrap;font-size:clamp(18px,3vmin,25px);font-weight:800;color:var(--c,var(--ink));-webkit-text-stroke:5px #fff;paint-order:stroke fill}
+.float{position:absolute;white-space:nowrap;font-size:clamp(18px,3vmin,25px);font-weight:800;color:var(--c,var(--ink));--o:2.5px;--ol:#fff}
 .float.fun{--c:#C2414D}.float.food{--c:#B45A10}.float.wash{--c:#1C74A6}.float.sleep{--c:#6A4AA8}.float.bad{--c:#6A4AA8}.float.word{font-size:clamp(20px,3.6vmin,30px)}
 #say{position:fixed;z-index:15;transform:translate(-50%,-50%);max-width:min(270px,70vw);padding:8px 18px;border:var(--line);border-radius:24px 24px 24px 5px;background:var(--paper);font-size:17px;text-align:center;pointer-events:none}
 /* Thông báo hiện lên: một đám mây nhỏ thả từ trên xuống */
@@ -248,6 +251,11 @@ h1{margin-top:-14px}h1 img{width:auto;height:auto;max-width:min(88vw,440px);max-
 .btn:disabled{background:#F6E9E4;box-shadow:none;color:#8B716C;border-color:#D3BDB2;cursor:default}
 .btn.big{padding:9px 44px 14px;font-size:25px;font-weight:800;border-radius:32px;box-shadow:inset 0 -5px 0 var(--lip)}.btn.plain{background:var(--paper);box-shadow:inset 0 -4px 0 #FBE0D8}.btn.plain:hover:enabled{background:#fff}.btn.danger{background:#F7A0AC;box-shadow:inset 0 -4px 0 #EE7F93}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+/* Tài khoản */
+.about p+p{margin-top:10px}.acc label{display:block;margin-top:12px;font-size:16px;font-weight:700}.fld{position:relative;margin-top:4px}.fld input{width:100%;height:50px;padding:2px 16px 4px;border:var(--line);border-radius:18px;background:#fff;color:var(--ink);font:600 18px/1.2 inherit;font-family:inherit;user-select:text;-webkit-user-select:text}.fld input::placeholder{color:#A47F85}.fld input[aria-invalid=true]{border-color:var(--red)}
+.fld:has(button) input{padding-right:78px}.fld button{position:absolute;right:4px;top:3px;height:44px;min-width:64px;font-size:15px;font-weight:700;color:var(--soft)}.acc small{display:block;margin-top:3px;line-height:1.3;font-size:14px;color:var(--soft)}.acc .bad{color:var(--red);font-weight:600}
+.acc .go{width:100%;margin-top:18px}.acc .code{margin:14px 0;padding:14px 8px;border:2px dashed var(--coral);border-radius:18px;background:var(--mist);text-align:center;font-size:clamp(22px,6.6vw,30px);font-weight:800;letter-spacing:.03em;user-select:all;-webkit-user-select:all}
+.save{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border:2px solid #F3B5C0;border-radius:18px;background:#fff}.save div{flex:1;min-width:0}.save b{font-size:18px}.save .btn{flex:none}.acc.me{text-align:center}.who{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px;font-size:22px}.who img{width:30px}#accBtn{max-width:240px;overflow-wrap:anywhere}#accBtn.warn::after{content:" !";color:var(--red);font-weight:800}
 .link{min-height:44px;padding:4px 20px 7px}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:18px}.row.tight{margin-top:12px}
 
@@ -376,30 +384,45 @@ dialog>.head h2{position:absolute;z-index:1;left:50%;top:-29px;width:min(80%,360
   #dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#dgrid .pic{height:clamp(66px,17vh,150px)}
 }
 @media(max-width:480px){
-  #hud{gap:21px 4px;padding-inline:12px}.wallet{gap:7px}.level{position:relative}.level strong{width:68px;height:56px;margin:-14px 0 -4px -8px;padding-top:30px;font-size:14px;-webkit-text-stroke-width:3px}
+  #hud{gap:21px 4px;padding-inline:12px}.wallet{gap:7px}.level{position:relative}.level strong{width:68px;height:56px;margin:-14px 0 -4px -8px;padding-top:30px;font-size:14px;--o:1.5px}
   .exp{position:absolute;z-index:2;left:5px;bottom:-10px;width:42px;height:10px;margin:0}.exp::before,.exp small{display:none}.exp .tube{inset:0;border-radius:5px}.exp i{background:var(--coral)}
   .purse{height:42px;padding:0 11px 3px 9px;font-size:16px}.purse>img{width:24px;height:24px}.purse b{min-width:20px;padding:0 0 0 5px}.purse button{position:absolute;inset:0;width:auto;height:auto;opacity:0}      /* chạm cả thanh là mở, dấu cộng nhường chỗ cho số xu */
   .wallet .round{width:40px;height:40px;padding:8px}.wallet .round::before{left:-5px;top:-15px;width:50px;height:62px}
   #gauges{gap:4px}.gauge{gap:4px}.gauge::before{left:5px;top:-13px;width:36px;height:22px}.ring{width:46px;height:46px}.ring>img{inset:11px;width:20px;height:20px}.lbl b{font-size:16px}
   #tabs{gap:4px;padding-top:18px}#tabs u{display:none}#tabs span::first-letter{text-transform:uppercase}#tabs button{height:40px;padding-top:17px;font-size:13px;border-radius:14px 14px 0 0}#tabs .on{height:45px}#tabs img{top:-18px;width:34px;height:34px;margin-left:-17px}#tabs .on::before{left:calc(50% - 40px);width:26px;height:17px;top:-14px}.strip{gap:6px;padding-inline:8px}#doneBtn{width:44px;height:44px;margin-bottom:8px}
-  .panel{padding-inline:12px}.item{width:84px}.corner{width:72px;font-size:13px}.corner img{width:34px;height:34px}#bagBtn{left:8px}#mixBtn{right:8px}.arrow{width:48px;height:62px}#prevItem{left:2px}#nextItem{right:2px}
+  .panel{padding-inline:12px}.corner{width:72px;font-size:13px}.corner img{width:34px;height:34px}#bagBtn{left:8px}#mixBtn{right:8px}.arrow{width:48px;height:62px}#prevItem{left:2px}#nextItem{right:2px}
   #dbar .btn{padding-inline:13px}#decor .rack{padding:8px 7px}#dgrid{gap:6px}
   .cats{gap:5px;padding-inline:8px}.cats button{flex-basis:36px;height:40px}.cats button::before{width:30px;height:19px;margin-left:-15px;top:-15px}.tile{font-size:13px}#swatches{gap:0}
   .recipes li{gap:8px}.recipes .pic img{width:50px;height:50px}.recipes .btn{padding:7px 11px 9px;font-size:15px}.need i{width:31px;height:31px}.stalls{grid-template-columns:repeat(3,1fr);gap:12px 8px}.ingr{width:78px}
   .quests li{flex-wrap:wrap}.quests li>div{flex-basis:100%}.quests .btn{margin-left:auto}
   dialog.cloud{padding-inline:6px}dialog>.body{padding-inline:12px}#settings .body{padding-inline:18px}.cards.album{grid-template-columns:repeat(3,1fr);gap:8px}.card .pic img{width:86px}
 }
-@media(max-width:380px){#hud{padding-inline:8px}.wallet{gap:5px}.purse{padding-inline:7px 9px}.wallet .round{width:38px}.gauge{gap:2px}#swatches button{height:38px}#tabs button{font-size:12px}.track>img{display:none}}
+@media(max-width:430px){.wallet{flex:1 1 0;justify-content:flex-end}.purse .long{font-size:13px;letter-spacing:-.3px}}
+@media(max-width:400px){#hud{padding-inline:8px}.wallet{gap:5px}.purse{padding-inline:7px 9px}.wallet .round{width:38px}.wallet .round::before{left:-3px;top:-12px;width:44px;height:54px}.gauge{gap:2px}#swatches button{height:38px}#tabs button{font-size:12px}.track>img{display:none}}
+/* Điện thoại dọc: tới 5 món một hàng, 6 tới 10 món hai hàng, luôn thấy đủ. Nhiều hơn thì vuốt ngang, cột cuối ló ra một nửa. --c là số cột nhìn thấy, đặt trong renderTray */
+@media(max-width:640px) and (orientation:portrait){
+  #tray{--w:min(96px,(100% - (var(--c) - 1)*6px)/var(--c));display:grid;grid-template-columns:repeat(var(--c),var(--w));gap:6px;justify-content:center}#tray>*{margin:0!important}
+  .item{min-width:0;min-height:86px;padding:5px 2px 7px;font-size:13px}.item .pic>*{width:100%;max-width:60px}
+  .crowd .item{min-height:70px;border-radius:15px;padding:4px 2px 6px}.crowd .item .pic{height:38px;margin:0}.crowd .item .pic>*{height:38px;max-width:52px}
+  .spill #tray{grid-template:repeat(2,auto)/none;grid-auto-flow:column;grid-auto-columns:var(--w);justify-content:start}
+}
+@media(max-width:640px) and (max-height:640px) and (orientation:portrait){.crowd #roomHint{display:none}.panel{padding-block:8px calc(9px + env(safe-area-inset-bottom,0px))}.item{min-height:76px}.item .pic{height:40px}.item .pic>*{height:40px}.crowd .item{min-height:60px}.crowd .item .pic,.crowd .item .pic>*{height:33px}}
+/* Khay đông món trên điện thoại: số phần và giá nằm ở góc ô cho đỡ tốn chỗ */
+@media(max-width:640px) and (orientation:portrait),(max-height:480px) and (orientation:landscape){.crowd .item em{display:flex;position:absolute;top:-2px;right:-2px;gap:1px;padding:0 5px 1px;border:1.5px solid var(--edge);border-radius:10px;background:#fff;font-size:11px;line-height:1.35}.crowd .item em img{width:12px}}
+@media(max-width:374px){.purse{padding-inline:7px 8px}.purse>img{width:23px;height:23px}.purse b{min-width:0;padding:0 0 0 4px;font-size:15.5px}.purse .long{font-size:12px;letter-spacing:-.4px}}
+@media(max-width:340px){.crowd .item{font-size:11.5px}.crowd .item em span{display:none}#hud{padding-inline:4px}.wallet{gap:3px}.wallet .round{width:35px;padding:7px}.wallet .round::before{left:-3px;width:41px}.purse{padding-inline:4px 5px}.purse>img{width:20px;height:20px}.purse b{min-width:0;padding:0 0 0 3px;font-size:14px}.purse .long{font-size:11px;letter-spacing:-.4px}.lbl b{font-size:13px}.item{font-size:13px}}
 /* Màn hình thấp: trong phòng thay đồ, nút Chăm sóc chỉ còn hình và số để không đè lên mũi tên */
 @media(max-height:720px){[data-room=dressup] #sickBtn{top:103px;display:flex;align-items:center;justify-content:center;gap:4px;height:46px;padding:2px 4px 5px}[data-room=dressup] #sickBtn span{position:absolute;opacity:0}[data-room=dressup] #sickBtn img{width:28px;height:28px}}
 /* Điện thoại xoay ngang: thu gọn để chừa chỗ cho nhân vật */
 @media(max-height:480px) and (orientation:landscape){
-  #hud{padding-top:13px;gap:4px 10px;flex-wrap:nowrap}#gauges{order:0;width:auto;gap:8px}.exp{display:none}.level strong{width:62px;height:51px;margin:-10px 0 -4px -8px;padding-top:27px;font-size:13px;-webkit-text-stroke-width:3px}
+  #hud{padding-top:13px;gap:4px 10px;flex-wrap:nowrap}#gauges{order:0;width:auto;gap:8px}.exp{display:none}.level strong{width:62px;height:51px;margin:-10px 0 -4px -8px;padding-top:27px;font-size:13px;--o:1.5px}
   .purse{height:38px;font-size:15px}.purse>img{width:22px;height:22px}.purse button{width:24px;height:24px}.wallet .round{width:36px;height:36px;padding:7px}.wallet .round::before{left:-4px;top:-13px;width:44px;height:54px}
   .gauge{gap:3px}.gauge::before{left:5px;top:-10px;width:28px;height:17px}.ring{width:38px;height:38px}.ring>img{inset:9px;width:16px;height:16px}.lbl b{font-size:14px}
   #tabs{padding-top:0}#tabs button{height:34px;padding:1px}#tabs .on{height:39px}#tabs img{position:static;width:28px;height:28px;margin:0 auto}#tabs span,#tabs .on::before{display:none}#roomHint{display:none}
-  .panel{padding-block:5px}.item{min-height:50px;width:auto;padding:2px 12px 5px;flex-direction:row;gap:6px;font-size:13px}.item .pic{margin:0;height:34px}.item .pic>*{height:34px;width:38px}.item em{display:none}
+  .panel{padding-block:5px}.item{flex:0 0 auto;min-width:0;min-height:50px;padding:2px 12px 5px;flex-direction:row;gap:6px;font-size:13px}.item .pic{margin:0;height:34px}.item .pic>*{height:34px;width:38px}.item em{display:none}
+  .crowd #tray{gap:5px}.crowd .item{flex:1 1 0;min-width:62px;max-width:110px;flex-direction:column;gap:0;padding:2px 2px 4px;font-size:12px}.crowd .item .pic,.crowd .item .pic>*{height:28px}.crowd .item em span{display:none}
   #toast{top:58px}
+  .purse .long{font-size:13px;letter-spacing:-.3px}
   .studio #dock{margin-top:18px}#doneBtn{width:36px;height:36px;padding:4px;margin-bottom:5px}.cats{gap:4px;padding:12px 8px 0}.cats button{flex-basis:32px;height:32px;padding:3px}.cats button::before{top:-12px;width:24px;height:15px;margin-left:-12px}.rack{padding:7px 4px 6px 7px;gap:5px}#swatches button{height:32px}
   #dgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#dgrid .pic{height:52px;padding:3px}#dgrid .tile{font-size:12px}#dbar{min-height:44px;margin-top:5px}#dbar .btn{min-height:40px;padding:5px 12px 7px}
   .corner{top:24px;width:58px;padding:3px 3px 6px;font-size:12px}.corner img{width:28px;height:28px}[data-room=dressup] #sickBtn{top:84px;height:40px}.arrow{width:44px;height:56px}.tile .pic{height:66px}
@@ -407,6 +430,8 @@ dialog>.head h2{position:absolute;z-index:1;left:50%;top:-29px;width:min(80%,360
   dialog.cloud{padding-top:42px}
   #title{padding:34px max(3vw,env(safe-area-inset-right,0px)) 10px max(3vw,env(safe-area-inset-left,0px))}#title::before{height:26px}h1 img{max-width:36vw;max-height:78vh}#title .links{max-width:270px}
 }
+/* iPhone nhỏ xoay ngang: thu thanh trên để không đè nhau, chạm cả thanh xu là mở */
+@media(max-height:480px) and (max-width:740px) and (orientation:landscape){#hud{padding-inline:max(8px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-right,0px));column-gap:6px}#gauges{gap:5px}.gauge{gap:2px}.gauge::before{left:3px;top:-9px;width:26px;height:16px}.ring{width:32px;height:32px}.ring>img{inset:7px;width:14px;height:14px}.lbl b{font-size:13px}.wallet{gap:6px}.purse{padding:0 9px 3px 8px}.purse b{min-width:0;padding:0 0 0 4px}.purse button{position:absolute;inset:0;width:auto;height:auto;opacity:0}.wallet .round{width:34px}}
 /* Xếp khối, màn hình ngang: bảng ở giữa, nút nằm hai góc dưới */
 @media(min-aspect-ratio:21/20){#mini[data-game=blocks] #miniInfo{margin-right:auto;margin-left:14px}#pad{padding:0 18px}#pad .soft{margin-left:auto}#pad .right{margin-right:auto}}
 @media(max-width:480px){.miniTop{font-size:15px;gap:6px}.miniTop b{font-size:22px}.miniTop .btn{padding:7px 14px 9px}.miniBtns{gap:6px}.lives img{width:18px;height:18px}.wide{display:none}#pad{gap:8px}}

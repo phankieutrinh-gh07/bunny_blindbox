@@ -12,7 +12,7 @@ const SOUNDS = [...music.map(m => m.file), ...Object.values(at), ...Object.value
 const CACHE = 'bo-oi-v8', TIMEOUT = 3000;
 const FILES = [
   './', 'index.html', 'manifest.json', 'css/style.css', 'css/unbox.css',
-  ...['compat', 'config', 'sounds', 'news', 'art-data', 'core', 'audio', 'doll', 'art', 'stage', 'pet', 'rooms', 'minigame', 'game-hens', 'game-blocks', 'game-race', 'game-nail', 'ui', 'unbox', 'gacha', 'closet', 'decor', 'kitchen', 'care', 'guide', 'notice', 'main', 'pwa'].map(f => `js/${f}.js`),
+  ...['compat', 'config', 'sounds', 'news', 'art-data', 'core', 'audio', 'doll', 'art', 'stage', 'pet', 'rooms', 'minigame', 'game-hens', 'game-blocks', 'game-race', 'game-nail', 'ui', 'unbox', 'gacha', 'closet', 'decor', 'kitchen', 'care', 'guide', 'notice', 'main', 'account', 'pwa'].map(f => `js/${f}.js`),
   ...['cloud', 'pill', 'puff', 'puff-bow', 'ears', 'ears-pink', 'ears-lav', 'badge', 'edge', 'star', 'note', 'bow', 'heart', 'sparks', 'awning'].map(f => `assets/gui/${f}.svg`),
   'fonts/baloo2-latin.woff2', 'fonts/baloo2-vietnamese.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
@@ -35,7 +35,8 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 let weak = false;      // lần mở trang gần nhất không tải được từ mạng
 self.addEventListener('fetch', e => {
   const { request: r } = e;
-  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  const url = new URL(r.url);
+  if (r.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return;      // tài khoản luôn hỏi thẳng máy chủ
   e.respondWith((async () => {
     const c = await caches.open(CACHE), page = r.mode === 'navigate';
     const saved = async () => await c.match(r) || c.match(r, { ignoreSearch: true });      // ignoreSearch phải dò cả kho nên rất chậm, chỉ dùng khi không có đúng địa chỉ

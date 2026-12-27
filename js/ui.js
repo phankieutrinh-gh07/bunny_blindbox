@@ -40,8 +40,7 @@
     $('lv').textContent = s.level;
     $('expBar').style.transform = `scaleX(${s.exp / need})`;
     $('expTxt').textContent = `${s.exp}/${need} EXP`;
-    $('coinTxt').textContent = s.coin.toLocaleString('vi-VN');
-    $('gemTxt').textContent = s.gem.toLocaleString('vi-VN');
+    for (const k of ['coin', 'gem']) { const b = $(k + 'Txt'); b.textContent = s[k].toLocaleString('vi-VN'); b.classList.toggle('long', b.textContent.length > 6); }
   }
 
   /* ---------- Thông báo & hộp thoại ---------- */
@@ -147,9 +146,9 @@
   $('playBtn').onclick = () => { BO.audio.unlock(); if (BO.state.guided) enter(); else BO.guide.open(enter); };      // lần đầu thì xem hướng dẫn trước
   $('howBtn').onclick = () => { BO.audio.unlock(); BO.audio.sfx('click'); BO.guide.open(); };
   $('guideBtn').onclick = () => { toggleMenu(false); BO.audio.sfx('click'); BO.guide.open(); };
-  $('resetBtn').onclick = () => openSheet('Chơi lại từ đầu?', `<p>Cấp độ, xu và tủ đồ của ${BO.NAME} sẽ bị xoá và không lấy lại được.</p><div class="row"><button class="btn plain" id="noReset">Giữ lại</button><button class="btn danger" id="yesReset">Xoá và chơi lại</button></div>`, root => {
+  $('resetBtn').onclick = () => openSheet('Chơi lại từ đầu?', `<p>Cấp độ, xu và tủ đồ của ${BO.NAME} sẽ bị xoá và không lấy lại được.${BO.account?.name ? ' Tài khoản cũng bắt đầu lại trên mọi máy.' : ''}</p><div class="row"><button class="btn plain" id="noReset">Giữ lại</button><button class="btn danger" id="yesReset">Xoá và chơi lại</button></div>`, root => {
     root.querySelector('#noReset').onclick = closeSheet;
-    root.querySelector('#yesReset').onclick = () => { closeSheet(); BO.store.reset(); BO.pet.render(); BO.ui.refresh(); BO.care.sync(); BO.rooms.redress(); BO.rooms.refreshTray(); BO.notice.sync(); toast(`${BO.NAME} đã sẵn sàng cho khởi đầu mới`); };
+    root.querySelector('#yesReset').onclick = () => { closeSheet(); BO.store.reset(); BO.ui.redraw(); toast(`${BO.NAME} đã sẵn sàng cho khởi đầu mới`); };
   });
 
   /* ---------- Sự kiện từ lõi ---------- */
@@ -173,5 +172,6 @@
     toast, pop, hub: openHub, sheet: openSheet, closeSheet, closeMenu: () => toggleMenu(false),
     busy: () => sheet.open || menu.open || BO.unbox.active || BO.kitchen.active,      // đang có màn khác che phòng
     refresh() { for (const k in gauges) gauges[k].shown = -1; drawStats(); drawWallet(); drawSettings(); BO.emit('quests'); },
+    redraw() { BO.pet.render(); BO.ui.refresh(); BO.care.sync(); BO.rooms.redress(); BO.rooms.refreshTray(); BO.notice.sync(); },      // sau khi đổi cả bản lưu
   };
 })();

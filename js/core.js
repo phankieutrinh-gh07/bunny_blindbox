@@ -123,9 +123,10 @@
 
   BO.store = {
     persistent: true,
-    load() {
-      let raw = null;
-      try { raw = JSON.parse(localStorage.getItem(C.saveKey)); }
+    away: false,                      // tab khác đang chơi thì tab này không ghi, xem main.js
+    clean: sanitize, fresh,
+    load(raw = null) {                // không đưa gì thì đọc bản lưu trong máy
+      if (!raw) try { raw = JSON.parse(localStorage.getItem(C.saveKey)); }
       catch { /* bị chặn hoặc JSON hỏng: bắt đầu mới */ }
       const s = BO.state = sanitize(raw);
       // Trừ chỉ số cho khoảng thời gian vắng mặt
@@ -138,15 +139,18 @@
       if (!s.sick && mins > 30) s.risk = Math.max(s.risk, Math.min(85, s.risk + mins * .1 * ['hunger', 'hygiene', 'energy'].filter(k => s.stats[k] < C.lowStat).length));
     },
     save() {
+      if (this.away) return;
       BO.state.lastSeen = Date.now();
       try { localStorage.setItem(C.saveKey, JSON.stringify(BO.state)); this.persistent = true; }
       catch { this.persistent = false; }
     },
-    reset() {
-      const settings = BO.state.settings;
+    reset(quiet) {
+      const { settings, guided } = BO.state;
       BO.state = fresh();
       BO.state.settings = settings;
+      if (quiet) BO.state.guided = guided;
       this.save();
+      if (!quiet) BO.emit('reset');
     },
   };
 

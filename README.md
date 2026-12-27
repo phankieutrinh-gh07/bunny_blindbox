@@ -34,7 +34,7 @@ Muốn cài trên điện thoại thì đưa thư mục này lên một nơi lư
 
 ## Đưa lên GitHub và Vercel
 
-Game là web tĩnh, không có bước build.
+Game là web tĩnh, không có bước build. Riêng phần tài khoản có một máy chủ nhỏ trong `api/`.
 
 1. **GitHub**: mở GitHub Desktop, chọn File > Add local repository, chọn thư mục này, bấm "create a repository", rồi **Publish repository**. Giữ dấu chọn **Keep this code private** nếu không muốn người khác xem code và tranh gốc trong `tools/src`.
 2. **Vercel**: Add New > Project, chọn repository vừa tạo. Framework Preset để **Other**, Build Command để trống, bấm **Deploy**.
@@ -45,6 +45,26 @@ Các thư mục `css`, `js`, `assets`, `fonts`, `icons` phải giữ nguyên tr�
 Lần sau sửa game: trong GitHub Desktop bấm **Commit** rồi **Push**, Vercel tự cập nhật.
 
 `.vercelignore` liệt kê những thứ không đưa lên web (`tools`, `logo`, bản một file). `.gitignore` bỏ `Bunny-Blind-Bag.html` khỏi GitHub vì gói lại lúc nào cũng được. Trên Vercel tên file phân biệt chữ hoa, chữ thường.
+
+## Tài khoản (chưa mở cho người chơi)
+
+Người chơi đặt tên và mật khẩu, không cần email hay số điện thoại. Quên mật khẩu thì dùng mã khôi phục. Bản lưu trong máy vẫn là chính nên mất mạng vẫn chơi được. Hai máy cùng có xu, đồ mới khác nhau thì game hỏi chọn bản nào, bản kia được cất 30 ngày.
+
+- `js/account.js` là phần trong game. Chưa có máy chủ tài khoản thì nó không hiện nút nào.
+- `api/index.py` là máy chủ. Trên web, Vercel chạy file này và dữ liệu nằm ở Turso. `vercel.json` đặt nơi chạy ở Tokyo.
+- `tools/tai-khoan.py` chạy cùng máy chủ đó trên máy này để thử.
+
+**Chạy thử**: bấm đúp `tools\thu-tai-khoan.cmd` rồi mở http://localhost:8140 ở hai trình duyệt khác nhau, coi như hai máy. Cần Python 3 (máy này đã có). Đóng cửa sổ đen là dừng. Tài khoản thử nằm trong `tools/du-lieu-thu/`, không lên GitHub, xoá thư mục đó là xoá sạch.
+
+**Mở trên web**:
+
+1. Trên Vercel, mở project của game, vào **Storage**, tạo kho **Turso Cloud** gói miễn phí, chọn vùng Tokyo nếu có.
+2. Nối kho với project, chỉ chọn môi trường **Production**. Vercel tự thêm `TURSO_DATABASE_URL` và `TURSO_AUTH_TOKEN`. Đừng chép hai giá trị này vào code hay gửi cho ai.
+3. Deploy lại. Các bảng dữ liệu tự tạo ở lần gọi đầu, nút **Đăng nhập** tự hiện.
+
+**Đóng lại**: gỡ hai biến đó rồi Deploy lại. Người chơi vẫn chơi bằng bản lưu trong máy.
+
+Trước khi mở, hỏi rõ thủ tục pháp lý: Nghị định 147/2024/NĐ-CP có quy định riêng cho game có máy chủ và tài khoản.
 
 ## Logo
 
@@ -87,6 +107,8 @@ assets/             Ảnh .webp: wear (quần áo), art (đồ vật, icon), box
 tools/              Xưởng xuất hình và script gói một file, game không cần tới khi chạy
 js/main.js          State machine cấp game và vòng lặp chính
 js/pwa.js           Đăng ký service worker, nút Cài lên máy
+js/account.js       Tài khoản: đăng nhập, giữ cho mọi máy cùng một bản lưu
+api/index.py        Máy chủ tài khoản, chạy trên Vercel
 js/compat.js        Bù lệnh còn thiếu cho iOS 15 (iPhone 7), hiện bảng báo lỗi khi game bị kẹt
 sw.js               Service worker: lưu file để chơi offline
 manifest.json       Tên, icon, màu khi cài như app

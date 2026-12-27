@@ -193,6 +193,12 @@
   const pose = a => ({ x: a[BO.stage.mode][0], y: a[BO.stage.mode][1], w: a[BO.stage.mode][2] });
   const petPose = () => pose(ROOMS[room].pet);
 
+  /* Dựng lại mà vẫn dùng hình đang hiện sẵn, để hình không nháy trắng */
+  function rebuild(boxes, make) {
+    const imgs = () => boxes.flatMap(b => [...b.querySelectorAll('img')]), old = imgs();
+    make();
+    for (const n of imgs()) { const i = old.findIndex(o => o.src === n.src && o.className === n.className); if (i >= 0) n.replaceWith(old.splice(i, 1)[0]); }
+  }
   function build() {
     back.replaceChildren(); front.replaceChildren(); ball.el = null;
     app.dataset.wall = BO.decor.wall || '';
@@ -228,11 +234,13 @@
   /* ---------- Khay đồ ---------- */
   function renderTray() {
     if (ROOMS[room].closet) return BO.closet.render();
-    const items = ROOMS[room].tray(), scroll = tray.scrollLeft;
+    const items = ROOMS[room].tray(), scroll = tray.scrollLeft, n = items.length;
+    app.classList.toggle('crowd', n > 5); app.classList.toggle('spill', n > 10);      // cách xếp khay trên điện thoại nằm trong style.css
+    tray.style.setProperty('--c', n > 10 ? 4.5 : n > 5 ? Math.ceil(n / 2) : n || 1);
     tray.replaceChildren(...items.map(it => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'item';
-      const price = it.gift ? '<em>Được tặng</em>' : it.price ? `<em>${BO.assets.html('coin')}${it.price}</em>` : it.count ? `<em>${it.count} phần</em>` : '';
+      const price = it.gift ? '<em>Được tặng</em>' : it.price ? `<em>${BO.assets.html('coin')}${it.price}</em>` : it.count ? `<em>${it.count}<span>&nbsp;phần</span></em>` : '';
       b.innerHTML = `<span class="pic">${BO.assets.html(it.id)}</span><span>${it.name}</span>${price}`;
       wire(b, it);
       return b;
@@ -307,8 +315,8 @@
       if (!quiet) { sfx('whoosh'); BO.pet.play('bounce'); if (!$('roomHint').offsetHeight) BO.pet.say(ROOMS[id].hint, 3200); }
       BO.store.save();
     },
-    refreshTray: renderTray,
-    redress() { build(); layout(); },      // vẽ lại đồ đạc sau khi đổi nội thất
+    refreshTray: () => rebuild([tray], renderTray),
+    redress() { rebuild([back, front], build); layout(); },      // vẽ lại đồ đạc sau khi đổi nội thất
     wear,
     update(dt) {
       stepBall(dt);

@@ -80,6 +80,7 @@
       <button type="button" class="btn big white" id="playBtn">Chơi với Bunny</button>
       <div class="links">
         <button type="button" class="link pill" id="installBtn" hidden>Cài lên máy</button>
+        <button type="button" class="link pill" id="accBtn" hidden>Đăng nhập</button>
         <button type="button" class="link pill" id="howBtn">Cách chơi</button>
         <button type="button" class="link pill" id="resetBtn">Chơi lại từ đầu</button>
       </div>
@@ -119,7 +120,7 @@
     <div class="track" data-art="i_tape"><span>Chuyển nhạc<small id="trackName"></small></span><button type="button" class="btn" id="trackNext">Đổi bài ♫</button></div>
     <label for="sfxVol" data-art="i_sound">Âm thanh</label>
     <div class="vol"><input type="range" id="sfxVol" min="0" max="100" step="5"><button type="button" id="sfx" role="switch" aria-label="Âm thanh"><b></b></button></div>
-    <div class="row"><button type="button" class="btn plain" id="guideBtn">Hướng dẫn</button><button type="button" class="btn tie" id="backBtn">Về màn hình chính</button></div>
+    <div class="row"><button type="button" class="btn plain" id="guideBtn">Hướng dẫn</button><button type="button" class="btn plain" id="accSet" hidden>Tài khoản</button><button type="button" class="btn tie" id="backBtn">Về màn hình chính</button></div>
   </div>
 </dialog>
 
@@ -149,6 +150,7 @@
 <script src="js/guide.js"></script>
 <script src="js/notice.js"></script>
 <script src="js/main.js"></script>
+<script src="js/account.js"></script>
 <script src="js/pwa.js"></script>
 </body>
 </html>

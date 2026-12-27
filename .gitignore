@@ -9,3 +9,9 @@ desktop.ini
 tools/src/tranh-gau-tim.png
 tools/src/tranh-tho-hong.jpg
 tools/src/logo-goc.webp
+
+# Tài khoản thử trên máy này
+/tools/du-lieu-thu/
+__pycache__/
+# Hình mã khôi phục tài khoản: ai có mã là vào được, không bao giờ đưa lên mạng
+*ma-khoi-phuc-bunny*
